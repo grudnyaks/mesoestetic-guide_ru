@@ -1,0 +1,38 @@
+name: Google Таблица — мост
+
+on:
+  workflow_dispatch:
+    inputs:
+      request:
+        description: 'JSON действия: info, selfTest, read, append или update'
+        required: false
+        default: '{"action":"selfTest"}'
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Запрос к Google Таблице
+        env:
+          BRIDGE_URL: ${{ secrets.GOOGLE_SHEETS_BRIDGE_URL }}
+          BRIDGE_KEY: ${{ secrets.GOOGLE_SHEETS_BRIDGE_KEY }}
+          REQUEST_JSON: ${{ inputs.request }}
+        run: |
+          python3 - <<'PY2'
+          import json, os, urllib.request
+          payload = json.loads(os.environ['REQUEST_JSON'])
+          payload['key'] = os.environ['BRIDGE_KEY']
+          req = urllib.request.Request(
+              os.environ['BRIDGE_URL'],
+              data=json.dumps(payload).encode(),
+              headers={'Content-Type': 'application/json', 'User-Agent': 'mesoestetic-sheet-bridge'}
+          )
+          with urllib.request.urlopen(req, timeout=120) as response:
+              result = json.load(response)
+          print(json.dumps(result, ensure_ascii=False, indent=2))
+          if not result.get('ok'):
+              raise SystemExit(1)
+          PY2
