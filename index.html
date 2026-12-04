@@ -741,6 +741,32 @@ input,select,textarea{font-size:16px}
 .sess .ln a i{width:10px;height:10px;display:inline-block;flex:none}
 .sess .mk{font-size:13px;color:var(--mute);margin-top:8px}
 .sess .mk a{color:var(--ink)}
+
+/* ── генератор авторских коктейлей x.prof ─────────────────────────────── */
+.xp{max-width:1120px;margin:0 auto;padding:24px 26px 70px;color:var(--fg)}
+.xp *{box-sizing:border-box}.xp button{font:inherit}.xp-crumb{display:inline-flex;align-items:center;gap:8px;color:var(--mut);text-decoration:none;font-size:13px;font-weight:700;margin-bottom:24px}.xp-crumb:hover{color:var(--fg)}
+.xp-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:32px;padding:52px;background:linear-gradient(135deg,rgba(var(--lr),.13),var(--panel) 58%);box-shadow:0 24px 70px rgba(0,0,0,.08)}
+.xp-hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(var(--lr),.22),transparent 36%);pointer-events:none}.xp-hero-in{position:relative;max-width:630px;z-index:1}
+.xp-kicker{display:block;color:rgb(var(--lr));font-size:11px;font-weight:850;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}.xp-h1{font-size:clamp(38px,6vw,72px);line-height:.98;letter-spacing:-.055em;margin:0 0 22px;font-weight:780}.xp-lead{font-size:17px;line-height:1.6;color:var(--mut);max-width:650px;margin:0 0 28px}.xp-lead b{color:var(--fg)}
+.xp-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}.xp-btn{border:0;border-radius:15px;padding:15px 22px;background:rgb(var(--lr));color:#fff;font-weight:800;cursor:pointer;box-shadow:0 10px 25px rgba(var(--lr),.2)}.xp-btn:hover{filter:brightness(1.06)}.xp-btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}.xp-ghost{border:1px solid var(--line);border-radius:15px;padding:14px 20px;background:var(--panel);color:var(--fg);font-weight:750;cursor:pointer}.xp-ghost:hover{border-color:rgb(var(--lr))}.xp-btn.small,.xp-ghost.small{padding:11px 15px;font-size:13px}
+.xp-proof{position:relative;display:flex;gap:22px;margin-top:38px;z-index:1}.xp-proof div{min-width:90px}.xp-proof b{display:block;font-size:25px;letter-spacing:-.04em}.xp-proof span{font-size:12px;color:var(--mut)}
+.xp-vials{position:absolute;right:38px;bottom:-34px;width:330px;height:330px;display:flex;align-items:center;justify-content:center;gap:6px;transform:rotate(4deg);opacity:.95}.xp-vials a{width:31%;height:280px;border:1px solid rgba(255,255,255,.4);border-radius:90px 90px 26px 26px;background:rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(8px);box-shadow:0 20px 40px rgba(0,0,0,.12);transition:.25s}.xp-vials a:nth-child(2){height:320px}.xp-vials a:hover{transform:translateY(-8px)}.xp-vials img{width:100%;height:90%;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.18))}
+.xp-note{border-left:3px solid rgb(var(--lr));padding:4px 0 4px 16px;margin:24px 0;color:var(--mut);font-size:13px;line-height:1.55}.xp-note b{color:var(--fg)}
+.xp-steps{display:flex;gap:8px;margin:4px 0 26px}.xp-steps span{height:4px;flex:1;border-radius:5px;background:var(--line)}.xp-steps span.on{background:rgb(var(--lr))}
+.xp-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px}.xp-top .xp-crumb{margin:0}.xp-count{font-size:12px;color:var(--mut);font-weight:700}.xp-q{font-size:clamp(30px,4.6vw,48px);line-height:1.08;letter-spacing:-.035em;margin:0 0 10px}.xp-sub{color:var(--mut);line-height:1.55;margin:0 0 26px;max-width:720px}
+.xp-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.xp-option{position:relative;text-align:left;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:20px;padding:22px;cursor:pointer;min-height:118px;transition:.18s}.xp-option:hover{transform:translateY(-2px);border-color:rgb(var(--lr));box-shadow:0 12px 30px rgba(0,0,0,.07)}.xp-option b{display:block;font-size:18px;margin-bottom:8px;padding-right:24px}.xp-option span{display:block;color:var(--mut);font-size:13px;line-height:1.45}.xp-option:after{content:"→";position:absolute;right:20px;top:20px;color:rgb(var(--lr));font-weight:800}.xp-option.methods{min-height:102px}.xp-option.methods b{font-size:16px}.xp-option.methods span{font-size:12px}
+.xp-zone{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.xp-zone .xp-option{min-height:180px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}.xp-zone .xp-option:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 10%,rgba(var(--lr),.16),transparent 50%)}.xp-zone .xp-option b{font-size:25px}.xp-zone .xp-option b,.xp-zone .xp-option span{position:relative}
+.xp-check{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:20px;cursor:pointer;line-height:1.55}.xp-check input{width:20px;height:20px;accent-color:rgb(var(--lr));flex:none;margin-top:2px}.xp-check b{display:block;margin-bottom:5px}.xp-check span{color:var(--mut);font-size:13px}
+.xp-result-head{border:1px solid var(--line);border-radius:28px;padding:34px;background:linear-gradient(135deg,rgba(var(--lr),.12),var(--panel));margin-bottom:22px}.xp-result-head h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.045em;line-height:1.03;margin:7px 0 15px}.xp-result-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.xp-pill{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700;color:var(--mut)}
+.xp-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:20px;align-items:start}.xp-card{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:24px;margin-bottom:18px}.xp-card h2{font-size:21px;letter-spacing:-.02em;margin:0 0 16px}.xp-card h3{font-size:15px;margin:22px 0 12px}.xp-card p{font-size:14px;line-height:1.6;color:var(--mut)}.xp-card ul{margin:0;padding-left:20px;color:var(--mut);font-size:14px;line-height:1.55}.xp-card li+li{margin-top:8px}.xp-card li b{color:var(--fg)}
+.xp-phase{padding:18px 0;border-top:1px solid var(--line)}.xp-phase:first-of-type{border-top:0;padding-top:0}.xp-phase-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}.xp-phase-head b{font-size:15px}.xp-phase-head span{font-size:12px;color:var(--mut);text-align:right}.xp-component{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}.xp-component:last-child{border-bottom:0}.xp-component .pic{width:48px;height:58px;background:rgba(var(--lr),.07);border-radius:10px}.xp-component .pic img{width:100%;height:100%;object-fit:contain}.xp-component b{font-size:13px;display:block;line-height:1.35}.xp-component small{display:block;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.35}.xp-dose{text-align:right;white-space:nowrap;color:rgb(var(--lr));font-size:13px;font-weight:850}.xp-total{margin-top:14px;border-radius:12px;background:rgba(var(--lr),.09);padding:12px 14px;font-size:12px;line-height:1.5;color:var(--mut)}.xp-total b{color:var(--fg)}
+.xp-methods{display:flex;flex-wrap:wrap;gap:7px}.xp-methods span{border:1px solid var(--line);border-radius:99px;padding:7px 10px;font-size:11px;color:var(--mut)}.xp-methods span.on{border-color:rgba(var(--lr),.45);color:var(--fg);background:rgba(var(--lr),.08);font-weight:750}.xp-methods span.off{opacity:.42;text-decoration:line-through}
+.xp-protocol{list-style:none;padding:0!important;margin:0!important;counter-reset:xps}.xp-protocol li{position:relative;padding:0 0 18px 38px;margin:0!important;counter-increment:xps}.xp-protocol li:before{content:counter(xps);position:absolute;left:0;top:0;width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--lr),.12);color:rgb(var(--lr));font-size:11px;font-weight:850}.xp-protocol li:not(:last-child):after{content:"";position:absolute;left:12px;top:28px;bottom:3px;width:1px;background:var(--line)}.xp-protocol b{display:block;font-size:13px;color:var(--fg)}.xp-protocol span{display:block;font-size:12px;color:var(--mut);margin-top:3px;line-height:1.45}
+.xp-warning{border-color:rgba(181,91,71,.35);background:rgba(181,91,71,.055)}.xp-warning h2{color:#b55b47}.xp-source{font-size:11px!important;line-height:1.5!important;border-top:1px solid var(--line);padding-top:14px;margin-bottom:0}.xp-cprof{display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:15px;padding:14px;text-decoration:none;color:inherit;margin-top:12px}.xp-cprof:hover{border-color:rgb(var(--lr))}.xp-cprof b{display:block;font-size:13px}.xp-cprof span{display:block;color:var(--mut);font-size:11px;margin-top:4px}.xp-cprof i{font-style:normal;color:rgb(var(--lr))}
+.xp-result-actions{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.xp-role-note{font-size:12px;color:var(--mut);line-height:1.5;margin-top:10px}.xp-matrix details{border:1px solid var(--line);border-radius:18px;background:var(--panel);margin-bottom:12px;overflow:hidden}.xp-matrix summary{cursor:pointer;padding:18px 20px;font-weight:800}.xp-matrix-body{padding:0 20px 18px}.xp-matrix-row{padding:16px 0;border-top:1px solid var(--line)}.xp-matrix-row b{font-size:14px}.xp-matrix-row p{margin:6px 0;font-size:12px;line-height:1.5;color:var(--mut)}.xp-matrix-row .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.xp-matrix-row .tags span{font-size:10px;border:1px solid var(--line);border-radius:99px;padding:4px 7px;color:var(--mut)}
+@media(max-width:900px){.xp-vials{opacity:.2;right:-50px}.xp-hero-in{max-width:100%}.xp-grid{grid-template-columns:1fr}.xp-options{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.xp{padding:14px 14px 50px}.xp-hero{padding:30px 23px;border-radius:24px}.xp-h1{font-size:43px}.xp-lead{font-size:15px}.xp-vials{display:none}.xp-proof{gap:16px;justify-content:space-between}.xp-proof div{min-width:0}.xp-proof b{font-size:22px}.xp-proof span{font-size:10px}.xp-options,.xp-zone{grid-template-columns:1fr}.xp-zone .xp-option{min-height:125px}.xp-option{min-height:105px;padding:19px}.xp-result-head{padding:25px 20px}.xp-card{padding:20px 17px}.xp-component{grid-template-columns:42px minmax(0,1fr);gap:10px}.xp-component .pic{width:42px;height:52px}.xp-dose{grid-column:2;text-align:left;margin-top:-6px}.xp-phase-head{display:block}.xp-phase-head span{display:block;text-align:left;margin-top:4px}.xp-actions .xp-btn,.xp-actions .xp-ghost,.xp-result-actions .xp-btn,.xp-result-actions .xp-ghost{width:100%}.xp-q{font-size:33px}}
+
 </style>
 </head>
 <body>
@@ -810,7 +836,7 @@ const ACCESS_ROLES = {
   manager:{name:'Менеджер', short:'M', text:'Весь каталог, протоколы и карточки всех препаратов.'},
   curator:{name:'Куратор', short:'K', text:'Все возможности приложения и генератор кодов доступа.'}
 };
-const ACCESS_PROTECTED = new Set(['glossary','g','search','cx','proto','rp','academy','test','diag']);
+const ACCESS_PROTECTED = new Set(['glossary','g','search','cx','proto','rp','academy','test','diag','xprof']);
 const accessRole = () => { const r=lsGet('access.role'); return ['cosmetologist','manager','curator'].includes(r) ? r : 'guest'; };
 const canUseProtocols = () => accessRole() !== 'guest';
 const canUseFavorites = () => accessRole() !== 'guest';
@@ -1001,6 +1027,7 @@ function vLine(id){
       <p class="lead" style="margin-top:18px">${esc(l.intro)}</p>
       ${guest ? '' : `<h3>Для кого</h3><ul class="who">${l.who.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
       ${id === 'age-element' ? `<a class="tool" href="#/diag"><span class="ic">Ae</span><span><b>Подбор формулы бустеров</b><span>Диагностика клиента за 3 минуты: протокол на 5 сессий и домашний уход</span></span></a>` : ''}
+      ${id === 'mesoprof' ? `<a class="tool" href="#/xprof"><span class="ic">Xp</span><span><b>Генератор коктейлей x.prof</b><span>Диагностика по зоне и задаче: официальная формула, методика, курс и ограничения</span></span></a>` : ''}
       ${id === 'cosmelan' ? '<button class="jump" type="button" data-jump="journey">Путь пациента: 240 дней сопровождения</button>' : ''}`}`;
   return `<div class="wrap glassy" style="${cvar(l)}">${aura(l)}
     ${l.accent ? `<div class="dark">${heroInner}</div>` : `<div class="gpanel">${heroInner}</div>`}
@@ -1399,6 +1426,167 @@ document.addEventListener('click', e => {
   dgRender(true);
 });
 
+
+/* ── x.prof: диагностический подбор только по официальным комбинированным протоколам ── */
+const XP_METHODS = {
+  micro:{name:'Микронидлинг', short:'Микронидлинг'},
+  electro:{name:'Электропорация / ионофорез', short:'Электропорация'},
+  phono:{name:'Фонофорез', short:'Фонофорез'},
+  manual:{name:'Механическое и мануальное', short:'Механическое / мануальное'},
+  rf:{name:'Радиочастота', short:'Радиочастота'},
+  microcurrent:{name:'Микротоки', short:'Микротоки'},
+  ultrasound:{name:'Ультразвук / кавитация / ударные волны', short:'Ультразвук и методики на его основе'}
+};
+const XP_METHOD_ORDER = ['micro','electro','phono','manual','rf','microcurrent','ultrasound'];
+const XP_DOSE = {
+  'T-PACX0001':{unit:'ампула', vol:5}, 'T-PACX0007':{unit:'ампула', vol:2},
+  'T-PACX0003':{unit:'ампула', vol:5}, 'T-PACX0005':{unit:'ампула', vol:5},
+  'T-PACX0009':{unit:'ампула', vol:2}, 'T-PACX0006':{unit:'ампула', vol:5},
+  'T-PACX0004':{unit:'ампула', vol:5}, 'T-PACX0021':{unit:'ампула', vol:2},
+  'T-PACX0023':{unit:'флакон', vol:5}, 'T-PACX0024':{unit:'флакон', vol:5},
+  'T-PACX0025':{unit:'флакон', vol:2.5}, 'T-PACX0027':{unit:'флакон', mass:'600 мг'}
+};
+const XP_ROLES = {
+  'T-PACX0001':'дренаж и детоксикация', 'T-PACX0007':'стимуляция',
+  'T-PACX0003':'мобилизация жиров', 'T-PACX0005':'укрепление',
+  'T-PACX0009':'венотонизирующее и противоотёчное действие', 'T-PACX0006':'осветление и антиоксидантное действие',
+  'T-PACX0004':'повышение плотности и подтягивающее действие', 'T-PACX0021':'восстанавливающее действие',
+  'T-PACX0023':'увлажнение и наполняющее действие', 'T-PACX0024':'ревитализация',
+  'T-PACX0025':'регенерация', 'T-PACX0027':'антиоксидантное действие'
+};
+const XP_FACE_FULL = ['micro','electro','phono','rf','microcurrent'];
+const XP_BODY_FULL = ['micro','electro','manual','rf','microcurrent'];
+const XP_SCHEMES = [
+  {id:'face-glow',zone:'face',goal:'glow',title:'Блеск и сияние',indications:['Тусклая кожа','Симптомы усталости'],phases:[{name:'Формула на сеанс',sessions:1,items:['T-PACX0024','T-PACX0023','T-PACX0006']}],methods:['micro','electro','phono','rf'],source:'Презентация «c.prof & x.prof», слайд 53 · протокол «Блеск»',cprof:'T-PACC0005'},
+  {id:'face-bright',zone:'face',goal:'pigment',title:'Интенсивное осветление',indications:['Гиперпигментация','Неровный тон лица'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0027','T-PACX0006']}],methods:XP_FACE_FULL,source:'Презентация «c.prof & x.prof», слайд 53 · протокол «Осветление»',cprof:'T-PACC0003'},
+  {id:'face-aging-1',zone:'face',goal:'aging',variant:'1',title:'Старение I степени',indications:['Обезвоженность','Морщины и тонкие линии','Птоз и дряблость'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0023','T-PACX0005','T-PACX0006']}],methods:XP_FACE_FULL,source:'Презентация «c.prof & x.prof», слайд 53 · протокол «Степень I»',cprof:'T-PACC0005'},
+  {id:'face-aging-2',zone:'face',goal:'aging',variant:'2',title:'Старение II степени',indications:['Морщины','Птоз и дряблость','Нарушения пигментации'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0023','T-PACX0005','T-PACX0004']}],methods:XP_FACE_FULL,source:'Презентация «c.prof & x.prof», слайд 53 · протокол «Степень II»'},
+  {id:'face-aging-3',zone:'face',goal:'aging',variant:'3',title:'Старение III степени',indications:['Морщины и заломы','Птоз и дряблость','Тусклая уставшая кожа'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0023','T-PACX0021','T-PACX0024']}],methods:XP_FACE_FULL,source:'Презентация «c.prof & x.prof», слайд 53 · протокол «Степень III»'},
+  {id:'neck-rings',zone:'neck',goal:'rings',title:'«Кольца Венеры»',indications:['Горизонтальные морщины и заломы на шее'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0021','T-PACX0023','T-PACX0025']}],methods:XP_FACE_FULL,source:'Презентация «c.prof & x.prof», слайд 54 · протокол «Кольца Венеры»'},
+  {id:'neck-laxity',zone:'neck',goal:'laxity',title:'Дряблость кожи шеи',indications:['Потеря объёма','Дряблость и снижение тонуса'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0004','T-PACX0023','T-PACX0025']}],methods:['micro','electro','manual','rf','microcurrent'],source:'Презентация «c.prof & x.prof», слайд 54 · протокол «Дряблость кожи шеи»'},
+  {id:'face-oily',zone:'face',goal:'oily',title:'Жирная кожа',indications:['Жирная кожа, склонная к акне'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0005','T-PACX0006']}],methods:['electro','manual','rf','microcurrent'],source:'Презентация «c.prof & x.prof», слайд 54 · протокол «Жирная кожа»'},
+  {id:'face-scars',zone:'face',goal:'scars',title:'Шрамы и постакне',indications:['Рубцы, включая постакне','Стрии'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0021','T-PACX0005','T-PACX0025']}],methods:XP_FACE_FULL,source:'Презентация «c.prof & x.prof», слайд 54 · протокол «Шрамы»',cprof:'T-PACC0007'},
+  {id:'face-sensitive',zone:'face',goal:'sensitive',title:'Чувствительная кожа',indications:['Купероз и розацеа','Сенсибилизированная кожа'],phases:[{name:'Формула на сеанс',sessions:6,items:['T-PACX0009','T-PACX0021','T-PACX0007']}],methods:['electro','rf'],source:'Презентация «c.prof & x.prof», слайд 54 · протокол «Чувствительная кожа»'},
+  {id:'body-fat',zone:'body',goal:'fat',title:'Локальные жировые отложения',indications:['Твёрдый целлюлит, «апельсиновая корка»','Локальные жировые отложения твёрдой консистенции'],phases:[{name:'Фаза 1 · липолиз и укрепление',sessions:5,items:['T-PACX0007','T-PACX0003','T-PACX0005']},{name:'Фаза 2 · дренаж и детоксикация',sessions:5,items:['T-PACX0009','T-PACX0005','T-PACX0001']}],methods:XP_BODY_FULL,source:'Презентация «c.prof & x.prof», слайд 55 · первый вариант протокола «Локальные жировые отложения»',cprof:'T-PACC0002'},
+  {id:'body-firm',zone:'body',goal:'firming',title:'Укрепление и тонус тела',indications:['Мягкий целлюлит','Дряблость и потеря тонуса'],phases:[{name:'Фаза 1 · дренаж и липолиз',sessions:5,items:['T-PACX0009','T-PACX0001','T-PACX0007']},{name:'Фаза 2 · плотность и укрепление',sessions:5,items:['T-PACX0009','T-PACX0004','T-PACX0005']}],methods:XP_BODY_FULL,source:'Презентация «c.prof & x.prof», слайд 55 · второй вариант протокола «Локальные жировые отложения»; каталог meso.prof, стр. 13 · «Укрепление»',cprof:'T-PACC0001'},
+  {id:'body-drain',zone:'body',goal:'drainage',title:'Дренаж',indications:['Отёчный целлюлит','Задержка жидкости и/или нарушение кровообращения'],phases:[{name:'Фаза 1 · венотоник и липолиз',sessions:5,items:['T-PACX0009','T-PACX0007','T-PACX0003']},{name:'Фаза 2 · детоксикация и плотность',sessions:5,items:['T-PACX0009','T-PACX0001','T-PACX0004']}],methods:XP_BODY_FULL,source:'Презентация «c.prof & x.prof», слайд 55 · протокол «Дренаж»'},
+  {id:'body-stretch',zone:'body',goal:'stretch',title:'Растяжки на теле',indications:['Восстановление клеток и реструктуризация белковой сети дермы','Потеря эластичности и упругости'],phases:[{name:'Формула на сеанс',sessions:5,items:['T-PACX0021','T-PACX0005','T-PACX0025']}],methods:['micro','electro','manual','rf','microcurrent','ultrasound'],source:'Каталог meso.prof KFPACC0008, стр. 13 · протокол «Растяжки»',cprof:'T-PACC0007'}
+];
+const XP_ZONES = {face:'Лицо',neck:'Шея',body:'Тело'};
+const XP_GOALS = {
+  face:[
+    ['glow','Тусклость и усталость','Быстрый односеансовый протокол для сияния'],
+    ['pigment','Пигментация и неровный тон','Интенсивное осветление, курс из 6 сеансов'],
+    ['aging','Возрастные изменения','Три официальные схемы по выраженности изменений'],
+    ['oily','Жирная кожа и склонность к акне','Укрепление и осветление без микронидлинга'],
+    ['scars','Рубцы и постакне','Восстановление, укрепление и регенерация'],
+    ['sensitive','Чувствительность, купероз, розацеа','Только электропорация/ионофорез или радиочастота']
+  ],
+  neck:[['rings','Горизонтальные морщины и заломы','Протокол «Кольца Венеры»'],['laxity','Дряблость и снижение тонуса','Плотность, увлажнение и регенерация']],
+  body:[
+    ['fat','Локальные жировые отложения','Две последовательные фазы по 5 сеансов'],
+    ['firming','Дряблость и потеря тонуса','Липолиз с последующим укреплением'],
+    ['drainage','Отёчность и задержка жидкости','Дренажная двухфазная программа'],
+    ['stretch','Растяжки','Восстановление и реструктуризация, 5 сеансов']
+  ]
+};
+let xp = {screen:'intro',zone:'',goal:'',variant:'',method:'',confirmed:false};
+const xpPic = c => hasPhoto(c) ? `<span class="pic"><img src="${photoUrl(c,true)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('no');this.remove()"></span>` : `<span class="pic no">Xp</span>`;
+const xpShell = inner => `<div class="xp" style="${cvar(LINE.mesoprof)}">${inner}</div>`;
+const xpScheme = () => XP_SCHEMES.find(s => s.zone === xp.zone && s.goal === xp.goal && (!s.variant || s.variant === xp.variant));
+const xpDose = code => { const d = XP_DOSE[code]; return d.mass ? `1 ${d.unit} · ${d.mass}` : `1 ${d.unit} · ${String(d.vol).replace('.',',')} мл`; };
+const xpPhaseVol = ph => ph.items.some(c => XP_DOSE[c].mass) ? '' : ph.items.reduce((a,c) => a + XP_DOSE[c].vol,0);
+const xpCourse = sc => sc.phases.length === 1 ? `${sc.phases[0].sessions} ${plural(sc.phases[0].sessions,'сеанс','сеанса','сеансов')}` : `${sc.phases.map(p => p.sessions + ' ' + plural(p.sessions,'сеанс','сеанса','сеансов')).join(' + ')} · всего ${sc.phases.reduce((a,p) => a + p.sessions,0)} сеансов`;
+const xpTotalSessions = sc => sc.phases.reduce((a,p) => a + p.sessions,0);
+const xpMethods = sc => sc.methods.map(m => XP_METHODS[m].name).join(' · ');
+const xpFormulaLines = sc => sc.phases.flatMap(ph => ph.items.map(c => `${sc.phases.length > 1 ? ph.name + ': ' : ''}${PROD[c].en} — ${xpDose(c)}`));
+const xpSteps = () => [
+  {title:'Очищение и подготовка',sub:'hydramilk → hydratonic → pre-procedure cleansing lotion'},
+  {title:'Пилинг по показаниям',sub:'Дополнительный этап — по протоколу и переносимости кожи'},
+  {title:'Введение подобранной формулы',sub:xp.method ? XP_METHODS[xp.method].name : 'Выбранный метод доставки'},
+  {title:'Восстановление',sub:'post peel crystal fiber mask',time:'20 мин'},
+  {title:'Завершение',sub:'Солнцезащитный крем mesoprotech по типу кожи'}
+];
+function xpWarnings(sc){
+  const codes = [...new Set(sc.phases.flatMap(p => p.items))], w = ['Не переносите компоненты или методы из другой строки таблицы: генератор показывает только подтверждённое сочетание.'];
+  if (sc.phases.length > 1) w.push('Фазы 1 и 2 — последовательные этапы курса. Их компоненты не объединяются в один общий коктейль.');
+  if (codes.includes('T-PACX0023')) w.push('Не добавляйте x.prof 150 reductonidasa в формулу с гиалуроновой кислотой: гиалуронидаза гидролизует гиалуроновую кислоту.');
+  else w.push('x.prof 018 mesostabyl, x.prof 039 venofresh и x.prof 150 reductonidasa не подбираются автоматически: в использованных коктейльных таблицах для них нет общей схемы.');
+  if (codes.includes('T-PACX0027')) w.push('Для x.prof 151 glutathione указан 1 флакон 600 мг. Объём растворителя в таблице не указан и генератором не назначается.');
+  w.push('Рабочий объём на зону и интервал между сеансами в использованной таблице не заданы — их определяет специалист по методике и состоянию кожи.');
+  return w;
+}
+function xpHead(step, title, sub){
+  return `<a class="xp-crumb" href="#/line/mesoprof">← meso.prof</a><div class="xp-steps">${[1,2,3,4].map(i => `<span class="${i <= step ? 'on' : ''}"></span>`).join('')}</div><div class="xp-top"><span class="xp-kicker">Генератор x.prof · шаг ${step} из 4</span><span class="xp-count">${XP_SCHEMES.length} официальных схем</span></div><h1 class="xp-q">${title}</h1><p class="xp-sub">${sub}</p>`;
+}
+function vXprof(){
+  if (accessRole() === 'guest') return vAccess();
+  if (xp.screen === 'intro') return xpShell(`<a class="xp-crumb" href="#/line/mesoprof">← meso.prof</a><section class="xp-hero"><div class="xp-hero-in"><span class="xp-kicker">mesoestetic® · professional solutions</span><h1 class="xp-h1">Авторский<br>коктейль.<br>Официальная логика.</h1><p class="xp-lead">Диагностический тест подберёт <b>готовую схему x.prof</b> по зоне и задаче: компоненты, роль каждого, допустимую методику и курс. Без случайных смесей и выдуманных дозировок.</p><div class="xp-actions"><button class="xp-btn" data-xp="start">Начать подбор</button><button class="xp-ghost" data-xp="matrix">Матрица совместимости</button></div></div><div class="xp-vials" aria-hidden="true">${['T-PACX0024','T-PACX0023','T-PACX0006'].map(c => `<a tabindex="-1">${hasPhoto(c) ? `<img src="${photoUrl(c,true)}" alt="">` : ''}</a>`).join('')}</div><div class="xp-proof"><div><b>${XP_SCHEMES.length}</b><span>проверенных схем</span></div><div><b>3</b><span>зоны работы</span></div><div><b>0</b><span>случайных сочетаний</span></div></div></section><p class="xp-note"><b>Как это работает.</b> Синергия определяется официальными комбинированными протоколами c.prof & x.prof. Если сочетания нет в матрице, генератор его не предлагает. Результат — рабочий ориентир для специалиста, а не самостоятельное медицинское назначение.</p>`);
+  if (xp.screen === 'matrix') return xpShell(`<a class="xp-crumb" href="#/line/mesoprof">← meso.prof</a><span class="xp-kicker">x.prof · источник истины</span><h1 class="xp-q">Матрица официальных сочетаний</h1><p class="xp-sub">Здесь видны все схемы, из которых работает генератор. Это не разрешение смешивать любые компоненты между строками.</p><div class="xp-matrix">${Object.keys(XP_ZONES).map(z => `<details ${z === 'face' ? 'open' : ''}><summary>${XP_ZONES[z]} · ${XP_SCHEMES.filter(s => s.zone === z).length}</summary><div class="xp-matrix-body">${XP_SCHEMES.filter(s => s.zone === z).map(sc => `<div class="xp-matrix-row"><b>${esc(sc.title)} · ${xpCourse(sc)}</b><p>${sc.phases.map(ph => `${ph.name}: ${ph.items.map(c => PROD[c].en).join(' + ')}`).join('<br>')}</p><div class="tags">${sc.methods.map(m => `<span>${XP_METHODS[m].short}</span>`).join('')}</div><p>${esc(sc.source)}</p></div>`).join('')}</div></details>`).join('')}</div><div class="xp-card xp-warning"><h2>Что генератор намеренно не смешивает</h2><ul><li><b>x.prof 150 reductonidasa</b> не добавляется к x.prof 108: гиалуронидаза гидролизует гиалуроновую кислоту.</li><li><b>x.prof 018 mesostabyl и x.prof 039 venofresh</b> не подбираются автоматически: в использованных таблицах нет их общих коктейльных схем.</li><li>Отсутствие пары в матрице означает <b>отсутствие подтверждения в источнике</b>, а не доказанный химический антагонизм.</li></ul></div><div class="xp-actions"><button class="xp-btn" data-xp="start">Пройти тест</button><button class="xp-ghost" data-xp="home">На главную генератора</button></div>`);
+  if (xp.screen === 'zone') return xpShell(xpHead(1,'Где проводим процедуру?','Сначала ограничим подбор официальными протоколами для конкретной зоны.') + `<div class="xp-zone">${Object.entries(XP_ZONES).map(([k,v]) => `<button class="xp-option" data-xpzone="${k}"><b>${v}</b><span>${XP_SCHEMES.filter(s => s.zone === k).length} ${plural(XP_SCHEMES.filter(s => s.zone === k).length,'схема','схемы','схем')} · только разрешённые задачи и методы</span></button>`).join('')}</div>`);
+  if (xp.screen === 'goal') return xpShell(xpHead(2,'Какая задача сейчас главная?',`Зона: ${XP_ZONES[xp.zone]}. Выберите один ведущий запрос — формула не будет собираться из несвязанных показаний.`) + `<div class="xp-options">${XP_GOALS[xp.zone].map(([k,t,d]) => `<button class="xp-option" data-xpgoal="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div><div class="xp-actions"><button class="xp-ghost" data-xp="back">Назад к зонам</button></div>`);
+  if (xp.screen === 'variant') return xpShell(xpHead(2,'Насколько выражены возрастные изменения?','Это уточнение выбирает одну из трёх официальных строк протокола, а не рассчитывает возраст клиента.') + `<div class="xp-options">${[
+    ['1','I степень','Обезвоженность, тонкие линии, начальные птоз и дряблость'],
+    ['2','II степень','Морщины, птоз и дряблость, нарушения пигментации'],
+    ['3','III степень','Морщины и заломы, выраженные птоз и дряблость, уставшая кожа']
+  ].map(([k,t,d]) => `<button class="xp-option" data-xpvariant="${k}"><b>${t}</b><span>${d}</span></button>`).join('')}</div><div class="xp-actions"><button class="xp-ghost" data-xp="back">Назад к задачам</button></div>`);
+  const sc = xpScheme();
+  if (!sc) { xp = {screen:'intro',zone:'',goal:'',variant:'',method:'',confirmed:false}; return vXprof(); }
+  if (xp.screen === 'method') return xpShell(xpHead(3,'Как будем доставлять компоненты?',`${sc.title}. Показаны только методы, отмеченные в официальной строке этой схемы.`) + `<div class="xp-options">${sc.methods.map(m => `<button class="xp-option methods" data-xpmethod="${m}"><b>${XP_METHODS[m].name}</b><span>Разрешено для схемы «${esc(sc.title)}»</span></button>`).join('')}</div><p class="xp-note">Если нужного метода здесь нет, его нельзя молча перенести из другого протокола. Вернитесь к задаче или выберите один из доступных вариантов.</p><div class="xp-actions"><button class="xp-ghost" data-xp="back">Назад</button></div>`);
+  if (xp.screen === 'safety') return xpShell(xpHead(4,'Последняя проверка специалиста',`${sc.title} · ${XP_METHODS[xp.method].name}. Генератор подбирает официальную схему, но не оценивает состояние конкретного клиента.`) + `<label class="xp-check"><input type="checkbox" id="xpConfirm" ${xp.confirmed ? 'checked' : ''}><span><b>Состояние кожи и ограничения оценены специалистом</b><span>Учтены противопоказания выбранной методики, индивидуальная переносимость компонентов и необходимость дополнительного этапа пилинга.</span></span></label><div class="xp-actions"><button class="xp-btn" data-xp="result" ${xp.confirmed ? '' : 'disabled'}>Показать формулу</button><button class="xp-ghost" data-xp="back">Изменить метод</button></div><p class="xp-note">В источнике указаны компоненты, число сеансов и допустимые методы. Рабочий объём на зону, параметры аппарата и интервал между процедурами генератор не назначает.</p>`);
+  if (xp.screen === 'result') return xpShell(xpResult(sc));
+  return '';
+}
+function xpResult(sc){
+  const roles = [...new Set(sc.phases.flatMap(p => p.items))];
+  const allowed = new Set(sc.methods), unavailable = XP_METHOD_ORDER.filter(m => m !== 'ultrasound' && !allowed.has(m));
+  return `<div class="xp-top"><a class="xp-crumb" href="#/line/mesoprof">← meso.prof</a><button class="xp-ghost small" data-xp="restart">Новый подбор</button></div><section class="xp-result-head"><span class="xp-kicker">Ваша официальная схема x.prof</span><h1>${esc(sc.title)}</h1><p class="xp-lead">${sc.indications.map(esc).join(' · ')}</p><div class="xp-result-meta"><span class="xp-pill">${XP_ZONES[sc.zone]}</span><span class="xp-pill">${xpCourse(sc)}</span><span class="xp-pill">${XP_METHODS[xp.method].name}</span></div></section><div class="xp-grid"><main><section class="xp-card"><h2>Формула${sc.phases.length > 1 ? ' по фазам' : ''}</h2>${sc.phases.map(ph => { const vol = xpPhaseVol(ph); return `<div class="xp-phase"><div class="xp-phase-head"><b>${esc(ph.name)}</b><span>${ph.sessions} ${plural(ph.sessions,'сеанс','сеанса','сеансов')}${vol !== '' ? ` · номинально ${String(vol).replace('.',',')} мл` : ''}</span></div>${ph.items.map(c => `<a class="xp-component" href="#/p/${c}">${xpPic(c)}<span><b>${esc(PROD[c].en)}</b><small>${esc(XP_ROLES[c])}</small></span><span class="xp-dose">${xpDose(c)}</span></a>`).join('')}${vol === '' ? '<div class="xp-total">Общий объём не суммируется: в формуле есть порошок x.prof 151, а объём растворителя в источнике не указан.</div>' : ''}</div>`; }).join('')}<div class="xp-total"><b>Это номинальные объёмы упаковочных единиц, не назначенная доза на зону.</b> В таблице производителя нет отдельных миллилитров для смешивания; рабочий объём определяет специалист.</div></section><section class="xp-card"><h2>Почему эти компоненты</h2><ul>${roles.map(c => `<li><b>${esc(PROD[c].en)}</b> — ${esc(XP_ROLES[c])}.</li>`).join('')}</ul>${sc.cprof && PROD[sc.cprof] ? `<h3>Готовый ориентир c.prof</h3><a class="xp-cprof" href="#/p/${sc.cprof}"><span><b>${esc(PROD[sc.cprof].en)}</b><span>Пересекающиеся активы · отдельный готовый продукт, не замена этой схемы</span></span><i>→</i></a>` : ''}</section><section class="xp-card"><h2>Порядок процедуры</h2><ol class="xp-protocol">${xpSteps().map(st => `<li><b>${esc(st.title)}${st.time ? ' · ' + st.time : ''}</b><span>${esc(st.sub)}</span></li>`).join('')}</ol></section></main><aside><section class="xp-card"><h2>Метод и курс</h2><p><b style="color:var(--fg)">${XP_METHODS[xp.method].name}</b><br>${xpCourse(sc)}</p><div class="xp-methods">${XP_METHOD_ORDER.filter(m => m !== 'ultrasound' || sc.methods.includes(m)).map(m => `<span class="${allowed.has(m) ? 'on' : 'off'}">${XP_METHODS[m].short}</span>`).join('')}</div>${unavailable.length ? `<p>Не отмечены для этой строки: ${unavailable.map(m => XP_METHODS[m].name.toLowerCase()).join(', ')}.</p>` : ''}<p>Интервал между сеансами в источнике не указан.</p></section><section class="xp-card xp-warning"><h2>Сочетания и ограничения</h2><ul>${xpWarnings(sc).map(w => `<li>${esc(w)}</li>`).join('')}</ul></section><section class="xp-card"><p class="xp-source"><b>Источник:</b> ${esc(sc.source)}.<br>Общий порядок: презентация «c.prof & x.prof», слайд 52.</p></section></aside></div><div class="xp-result-actions"><button class="xp-btn" data-xp="proto">Добавить в протокол</button>${canShareAll() ? '<button class="xp-btn" data-xp="share">Экспортировать</button>' : ''}<button class="xp-ghost" data-xp="edit-method">Изменить метод</button><button class="xp-ghost" data-xp="restart">Новый подбор</button></div>${canShareAll() ? `<p class="xp-role-note">${accessRole() === 'curator' ? 'Куратор может выбрать карточку «Клиенту» или «Специалисту». В клиентской версии нет профессиональной формулы и рабочих объёмов.' : 'Менеджеру доступен экспорт профессиональной карточки для специалиста.'}</p>` : '<p class="xp-role-note">Для роли косметолога отправка профессиональной формулы отключена. Схему можно сохранить как пользовательский шаг в своём протоколе.</p>'}`;
+}
+function xpRender(top){ $('#view').innerHTML = vXprof(); $('#ttl').textContent = 'x.prof · генератор коктейлей'; if (top) window.scrollTo(0,0); }
+function xpCard(sc, audience){
+  const client = audience === 'client';
+  if (client) return {color:LINE.mesoprof.color,sym:'Mp',kicker:'meso.prof',kicker2:'Персональная профессиональная программа',title:sc.title,meta:`${XP_ZONES[sc.zone]} · ${xpTotalSessions(sc)} ${plural(xpTotalSessions(sc),'процедура','процедуры','процедур')}`,sections:[{h:'Основные задачи',list:sc.indications},{h:'Курс',text:xpCourse(sc)},{h:'Как проходит процедура',list:['Очищение и подготовка кожи','Методика, выбранная специалистом','Восстанавливающая маска — 20 минут','Завершение солнцезащитным кремом']},{h:'Состав',text:'Индивидуальная формула x.prof подобрана специалистом. Подробный состав, фазы и номинальные объёмы находятся в профессиональной версии протокола.'}],foot:'Рекомендация специалиста · mesoestetic®'};
+  return {color:LINE.mesoprof.color,sym:'Mp',kicker:'meso.prof',kicker2:'Авторский коктейль x.prof',title:sc.title,meta:`${XP_ZONES[sc.zone]} · ${XP_METHODS[xp.method].name} · ${xpCourse(sc)}`,sections:[{h:'Формула и номинальные объёмы',list:xpFormulaLines(sc)},{h:'Почему эти компоненты',list:[...new Set(sc.phases.flatMap(p => p.items))].map(c => `${PROD[c].en} — ${XP_ROLES[c]}`)},{h:'Метод и курс',text:`${XP_METHODS[xp.method].name}. ${xpCourse(sc)}. Интервал и рабочий объём на зону в таблице не указаны.`},{h:'Порядок процедуры',steps:xpSteps()},{h:'Сочетания и ограничения',list:xpWarnings(sc)},{h:'Источник',text:`${sc.source}. Общий порядок — слайд 52.`}],foot:'Для специалиста · mesoestetic®'};
+}
+function xpShare(){
+  const sc = xpScheme(); if (!sc || !canShareAll()) return;
+  const pro = xpCard(sc,'pro');
+  if (accessRole() === 'curator') shareSheet('Коктейль x.prof · ' + sc.title,{...pro,variants:[['client','Клиенту',xpCard(sc,'client')],['pro','Специалисту',pro]]});
+  else shareSheet('Коктейль x.prof · ' + sc.title,pro);
+}
+function addCocktailToProto(){
+  const sc = xpScheme(); if (!sc || !canUseProtocols()) return;
+  const a = protoPurge(), note = [`Метод: ${XP_METHODS[xp.method].name}`,`Курс: ${xpCourse(sc)}`,...xpFormulaLines(sc),'Порядок: очищение и подготовка → пилинг только по показаниям → выбранная доставка → post peel crystal fiber mask 20 минут → mesoprotech.','Номинальные объёмы упаковочных единиц; рабочий объём и интервал определяет специалист.',`Источник: ${sc.source}`].join('\n');
+  openSheet(`<h3>Добавить коктейль в протокол</h3><p class="sub">${esc(sc.title)} · ${xpCourse(sc)}</p><div class="opts"><button type="button" data-to="new">${IC.plus}<span>Новый протокол</span></button>${a.slice(0,8).map(pr => `<button type="button" data-to="${pr.id}">${IC.clock}<span>${esc(pr.name || 'Без названия')}<small>${pr.steps.length} ${plural(pr.steps.length,'шаг','шага','шагов')} · ${fmtMin(protoTotal(pr))}</small></span></button>`).join('')}</div>`,(box,close) => {
+    box.querySelectorAll('[data-to]').forEach(b => b.addEventListener('click',() => {
+      let pr = b.dataset.to === 'new' ? {id:uid(),name:'meso.prof — протокол',steps:[]} : protoGet(b.dataset.to);
+      pr.steps.push({id:uid(),code:'',title:'Коктейль x.prof — ' + sc.title,min:0,note}); protoPut(pr); close();
+      const t = toast(`<span>Коктейль добавлен в «${esc(pr.name)}»</span><button type="button" class="go">Открыть</button><button type="button" class="x" aria-label="Закрыть">✕</button>`,5000);
+      t.querySelector('.go').addEventListener('click',() => { t.classList.remove('show'); location.hash = '#/proto/' + pr.id; });
+    }));
+  });
+}
+document.addEventListener('change',e => { if (e.target.id === 'xpConfirm'){ xp.confirmed = e.target.checked; const b = $('[data-xp="result"]'); if (b) b.disabled = !xp.confirmed; } });
+document.addEventListener('click',e => {
+  const x = e.target.closest('[data-xp],[data-xpzone],[data-xpgoal],[data-xpvariant],[data-xpmethod]');
+  if (!x || x.disabled || !$('#view').contains(x)) return;
+  if (x.dataset.xpzone){ xp.zone = x.dataset.xpzone; xp.goal = ''; xp.variant = ''; xp.method = ''; xp.confirmed = false; xp.screen = 'goal'; xpRender(true); return; }
+  if (x.dataset.xpgoal){ xp.goal = x.dataset.xpgoal; xp.variant = ''; xp.method = ''; xp.confirmed = false; xp.screen = xp.goal === 'aging' ? 'variant' : 'method'; xpRender(true); return; }
+  if (x.dataset.xpvariant){ xp.variant = x.dataset.xpvariant; xp.method = ''; xp.confirmed = false; xp.screen = 'method'; xpRender(true); return; }
+  if (x.dataset.xpmethod){ xp.method = x.dataset.xpmethod; xp.confirmed = false; xp.screen = 'safety'; xpRender(true); return; }
+  const a = x.dataset.xp;
+  if (a === 'start'){ xp = {screen:'zone',zone:'',goal:'',variant:'',method:'',confirmed:false}; }
+  else if (a === 'matrix') xp.screen = 'matrix';
+  else if (a === 'home') xp.screen = 'intro';
+  else if (a === 'restart') xp = {screen:'zone',zone:'',goal:'',variant:'',method:'',confirmed:false};
+  else if (a === 'back'){ if (xp.screen === 'goal') xp.screen = 'zone'; else if (xp.screen === 'variant') xp.screen = 'goal'; else if (xp.screen === 'method') xp.screen = xp.goal === 'aging' ? 'variant' : 'goal'; else if (xp.screen === 'safety') xp.screen = 'method'; }
+  else if (a === 'result' && xp.confirmed) xp.screen = 'result';
+  else if (a === 'edit-method'){ xp.screen = 'method'; xp.confirmed = false; }
+  else if (a === 'share'){ xpShare(); return; }
+  else if (a === 'proto'){ addCocktailToProto(); return; }
+  xpRender(true);
+});
+
 function vNotFound(){ return `<div class="wrap"><h1>Страница не найдена</h1><p class="lead">Ссылка устарела или содержит ошибку.</p><a class="chip" href="#/">Открыть список линий</a></div>`; }
 
 /* ── платформа: внутри APK (Capacitor) или в браузере */
@@ -1457,6 +1645,7 @@ function render(h, back){
   else if (a === 'g'){ html = vGlossEntry(b); title = 'Глоссарий'; tab = 'glossary'; }
   else if (a === 'search'){ html = vSearch(); title = 'Поиск'; tab = 'search'; }
   else if (a === 'diag'){ html = vDiag(); title = 'age element · диагностика'; }
+  else if (a === 'xprof'){ html = vXprof(); title = 'x.prof · генератор коктейлей'; }
   else if (a === 'about'){ html = vAbout(); title = 'О компании'; tab = ''; }
   else if (a === 'settings'){ html = vSettings(); title = 'Настройки'; tab = ''; }
   else if (a === 'access'){ html = vAccess(); title = 'Доступ по коду'; tab = ''; }
@@ -1530,6 +1719,7 @@ function parentOf(h){
   if (a === 'p') return PROD[b] ? '#/line/' + PROD[b].line : '#/';
   if (a === 'g' || a === 'cx') return '#/glossary';
   if (a === 'diag') return '#/line/age-element';
+  if (a === 'xprof') return '#/line/mesoprof';
   if (a === 'access' || a === 'generator') return '#/settings';
   if ((a === 'proto' && b) || a === 'rp') return '#/proto';
   if (a === 'test') return '#/academy';
