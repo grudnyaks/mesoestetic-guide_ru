@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.04.6">
+<meta name="app-version" content="2026.12.04.7">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.04.6';
+  var BUNDLED = '2026.12.04.7';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -33,6 +33,7 @@
     if (window.__booted) return;
     var sp = document.getElementById('splash'); if (sp) sp.remove();
     var d = document.createElement('div'), v = ''; try { v = localStorage.getItem('ota.ver') || ''; } catch (e) {}
+    d.id = 'bootFallback';
     d.style.cssText = 'position:fixed;inset:0;z-index:9999;background:#fff;color:#111;padding:56px 24px;font:16px/1.45 system-ui,sans-serif;overflow:auto';
     d.innerHTML = '<b style="font-size:20px">Справочник не запустился</b><p>Версия: ' + (window.__OTA_RUNNING || window.__APP_VER || '?') + '</p><p style="color:#666;font-size:13px;word-break:break-word"></p>'
       + '<button style="margin-top:16px;padding:14px 18px;border:2px solid #111;background:#111;color:#fff;font:inherit">Сбросить обновление и перезапустить</button>';
@@ -3282,6 +3283,7 @@ accessApply();
 route();
 typoNode($('#view'));
 window.__booted = 1;
+document.getElementById('bootFallback')?.remove(); // запуск всё же завершился после медленной загрузки
 lsSet('ota.try', null);           // эта версия запустилась — откат не нужен
 syncThemeUI();
 if ('serviceWorker' in navigator && location.protocol === 'https:' && location.hostname !== 'localhost' && !IS_APP){
@@ -3311,14 +3313,15 @@ let splashRaf = 0, splashAnims = [];
 function finishSplash(){
   if (!splashUp) return; splashUp = false;
   cancelAnimationFrame(splashRaf);
-  const sp = $('#splash'); sp.classList.add('done');
+  const sp = $('#splash'); if (sp) sp.classList.add('done');
   document.documentElement.classList.remove('splashing');      // плитки главной появляются, пока заставка растворяется
   paintBars();
-  setTimeout(() => { splashAnims.forEach(a => { try { a.cancel(); } catch (e) {} }); sp.remove(); }, 600);
+  setTimeout(() => { splashAnims.forEach(a => { try { a.cancel(); } catch (e) {} }); sp?.remove(); }, 600);
   if (IS_APP) setTimeout(() => otaCheck(false), 1500);
 }
 function runSplash(){
   const sp = $('#splash'), el = $('#spEl'), claim = $('#spClaim'), cur = $('#spCur');
+  if (!sp) return finishSplash(); // watchdog уже убрал заставку во время медленной загрузки
   if (sp.classList.contains('skip')) return requestAnimationFrame(finishSplash);
   let quick = false; try { quick = sessionStorage.getItem('splash.quick') === '1'; sessionStorage.removeItem('splash.quick'); } catch (e) {}
   claim.innerHTML = CLAIM.map(l => `<span>${[...l].map(c => `<i>${c === ' ' ? '&nbsp;' : c}</i>`).join('')}</span>`).join('');
