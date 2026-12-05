@@ -135,11 +135,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           R="$GITHUB_REPOSITORY"
-          # релизы: оставить 3 самых свежих, остальные удалить вместе с тегами
+          # Releases: оставить 3 самых свежих, остальные удалить вместе с тегами.
           gh api "repos/$R/releases?per_page=100" --jq 'sort_by(.created_at) | reverse | .[3:][] | "\(.id) \(.tag_name)"' | while read id tag; do
             echo "удаляю релиз $tag"; gh api -X DELETE "repos/$R/releases/$id" || true; gh api -X DELETE "repos/$R/git/refs/tags/$tag" || true
           done
-          # файлы сборок старше часа (свежие — текущей сборки APK и iOS — остаются)
-          gh api "repos/$R/actions/artifacts?per_page=100" --jq '.artifacts[] | select((.name | startswith("mesoestetic-")) and ((.created_at | fromdateiso8601) < (now - 3600))) | .id' | while read id; do
-            gh api -X DELETE "repos/$R/actions/artifacts/$id" || true
-          done
+
+      - name: Удалить предпредыдущие запуски APK
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WORKFLOW_FILE: build-apk.yml
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        run: python3 tools/cleanup_workflow_runs.py

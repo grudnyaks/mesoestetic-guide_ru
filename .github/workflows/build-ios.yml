@@ -10,6 +10,10 @@ on:
     branches: [ main ]
     paths: [ 'index.html', 'version.json', 'package.json', 'capacitor.config.json', 'ios-setup.py', 'icons/**', '.github/workflows/build-ios.yml' ]
 
+permissions:
+  contents: write
+  actions: write
+
 concurrency:
   group: ios-build
   cancel-in-progress: true
@@ -128,3 +132,12 @@ jobs:
           name: mesoestetic-ios-signed
           path: build/export/*.ipa
           retention-days: 2
+
+      - name: Удалить предпредыдущие запуски iOS
+        if: always()
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          WORKFLOW_FILE: build-ios.yml
+          CURRENT_RUN_ID: ${{ github.run_id }}
+        run: python3 tools/cleanup_workflow_runs.py
