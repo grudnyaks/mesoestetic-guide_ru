@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.05.5">
+<meta name="app-version" content="2026.12.05.6">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.05.5';
+  var BUNDLED = '2026.12.05.6';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -323,6 +323,22 @@ details.use[open] summary::after{content:" −"}
 .inci a.ing{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--c);font-weight:600}
 .inci a.ing:hover{background:var(--soft)}
 .note{font-size:12px;color:var(--faint);margin:6px 0 18px}
+.official-material{margin:16px 0 0;padding:0 14px;border:1px solid var(--rule);background:color-mix(in srgb,var(--paper) 92%,var(--soft))}
+.official-mark{padding:14px 0 12px;border-bottom:1px solid var(--rule)}
+.official-mark b,.provenance b{display:block;font-size:12px;font-weight:700;letter-spacing:.055em;text-transform:uppercase}
+.official-mark p,.provenance p{margin:5px 0 0;font-size:12px;line-height:1.45;color:var(--mute)}
+.official-mark small,.provenance small{display:block;margin-top:6px;font-size:11px;line-height:1.45;color:var(--faint)}
+.specialist-note{margin:18px 0;padding:16px;border:1px dashed var(--ink);background:var(--soft)}
+.specialist-note-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px}
+.specialist-note-head b{font-size:13px;text-transform:uppercase;letter-spacing:.045em}
+.specialist-note-head span{font-size:11px;color:var(--mute)}
+.specialist-note textarea{display:block;width:100%;box-sizing:border-box;min-height:96px;margin:12px 0 8px;padding:11px 12px;resize:vertical;border:1px solid var(--rule);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;font-size:15px;line-height:1.45}
+.specialist-note textarea:focus{outline:2px solid var(--ink);outline-offset:-2px}
+.specialist-note p{margin:5px 0 0;font-size:11px;line-height:1.45;color:var(--mute)}
+.specialist-note .note-source{color:var(--faint)}
+.specialist-note-status{min-height:16px;font-weight:600}
+.provenance{margin:12px 0 16px;padding:13px 14px;border:1px solid var(--rule);border-left:4px solid var(--ink);background:var(--soft)}
+.provenance.adapted{border-style:dashed;border-left-style:solid}
 
 /* ── glossary */
 .search{display:flex;align-items:center;gap:10px;border-bottom:2px solid var(--ink);margin:18px 0 6px}
@@ -1334,6 +1350,55 @@ document.addEventListener('click', e => {
   if (kind){ acidPick.kind = kind.dataset.acidKind; acidPaint(); }
 });
 
+/* ══ Происхождение материалов и отдельные комментарии специалиста ═══════════════
+   Официальные DATA.products и DATA.protocols не изменяются. Личные комментарии
+   хранятся отдельно, вместе с датой редакции и источником исходного материала. */
+const SPECIALIST_NOTES_KEY = 'specialist.notes.v1';
+const PRODUCT_SOURCE = 'Официальные материалы mesoestetic и проектная спецификация';
+const PROTOCOL_SOURCE = 'Каталог mesoestetic «Комбинированные протоколы 2026»';
+const editDate = ts => Number.isFinite(+ts) && +ts > 0 ? new Date(+ts).toLocaleDateString('ru-RU') : '';
+function specialistSource(kind, id){
+  if (kind === 'product' && PROD[id]) return `Карточка ${PROD[id].en} (${id}) · ${PRODUCT_SOURCE}`;
+  const pr = kind === 'protocol' && rpById(id);
+  return pr ? `Протокол ${pr.no} «${pr.title}» · ${PROTOCOL_SOURCE}` : '';
+}
+const specialistNoteKey = (kind, id) => kind + ':' + id;
+function specialistNoteAll(){
+  try { const v = JSON.parse(lsGet(SPECIALIST_NOTES_KEY) || '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; }
+  catch (e) { return {}; }
+}
+const specialistNoteGet = (kind, id) => specialistNoteAll()[specialistNoteKey(kind, id)] || null;
+function specialistNoteHtml(kind, id){
+  const note = specialistNoteGet(kind, id), source = specialistSource(kind, id);
+  if (!source) return '';
+  const key = specialistNoteKey(kind, id);
+  return `<section class="specialist-note" data-note-block="${esc(key)}">
+    <div class="specialist-note-head"><b>Комментарий специалиста</b><span data-note-date>${note && editDate(note.updatedAt) ? 'Дата редакции: ' + editDate(note.updatedAt) : 'Дата редакции появится после сохранения'}</span></div>
+    <textarea data-specialist-note="${esc(kind)}" data-note-id="${esc(id)}" rows="4" maxlength="12000" placeholder="Ваше наблюдение, пояснение для клиента или особенность применения" aria-label="Комментарий специалиста">${esc(note && note.text || '')}</textarea>
+    <p>Авторский комментарий. Не является официальным текстом или рекомендацией mesoestetic.</p>
+    <p class="note-source">Источник официального материала: ${esc(source)}</p>
+    <p class="specialist-note-status" data-note-status aria-live="polite">${note && note.text ? 'Сохранено на этом устройстве' : ''}</p>
+  </section>`;
+}
+document.addEventListener('input', e => {
+  const t = e.target.closest && e.target.closest('[data-specialist-note]'); if (!t) return;
+  const kind = t.dataset.specialistNote, id = t.dataset.noteId, source = specialistSource(kind, id); if (!source) return;
+  const all = specialistNoteAll(), key = specialistNoteKey(kind, id), now = Date.now();
+  if (t.value.trim()) all[key] = {text: t.value, updatedAt: now, source};
+  else delete all[key];
+  lsSet(SPECIALIST_NOTES_KEY, JSON.stringify(all));
+  const block = t.closest('[data-note-block]');
+  block.querySelector('[data-note-date]').textContent = t.value.trim() ? 'Дата редакции: ' + editDate(now) : 'Дата редакции появится после сохранения';
+  block.querySelector('[data-note-status]').textContent = t.value.trim() ? 'Сохранено на этом устройстве' : 'Комментарий удалён';
+});
+function officialMaterialHtml(source, content){
+  return `<div class="official-material"><div class="official-mark"><b>Официальный материал mesoestetic</b><p>Показан без авторских правок. Комментарий специалиста вынесен в отдельный блок.</p><small>Источник: ${esc(source)}</small></div>${content}</div>`;
+}
+function specialistNoteExportSection(kind, id){
+  const n = specialistNoteGet(kind, id); if (!n || !String(n.text || '').trim()) return null;
+  return {h: 'Комментарий специалиста · не официальный текст бренда', text: String(n.text).trim() + `\n\nДата редакции: ${editDate(n.updatedAt)}\nИсточник официального материала: ${n.source || specialistSource(kind, id)}`};
+}
+
 function vProduct(code){
   const p = PROD[code]; if (!p) return vNotFound();
   const l = LINE[p.line], guest=accessRole()==='guest';
@@ -1358,10 +1423,7 @@ function vProduct(code){
   const inci = p.inci.length ? p.inci.map(s => `${s.title ? `<span class="st">${esc(s.title)}</span>` : ''}${
       s.items.map(i => i.g && GL[i.g] ? (SHOW_REFERENCE_TEXTS ? `<a class="ing${GL[i.g].tech ? ' t' : ''}" href="#/g/${i.g}">${esc(i.t)}</a>` : `<span class="ing${GL[i.g].tech ? ' t' : ''}">${esc(i.t)}</span>`) : esc(i.t)).join(', ')}`).join('')
     : 'Набор: состав каждого компонента указан на его упаковке.';
-  return `<div class="wrap glassy" style="${cvar(l)}">${aura(l, true)}
-    ${l.accent ? `<div class="dark">${head}</div>` : head}
-    ${['T-PAGE0009','T-PAGE0010','T-PAGE0011','T-PAGE0012','T-PAGE0013','T-PAGE0016','T-PAGE0017','T-PAGE0018','T-PAGE0019'].includes(p.code) ? `<a class="tool" href="#/diag"><span class="ic">Ae</span><span><b>Подбор формулы бустеров</b><span>Диагностика клиента за 3 минуты: протокол на 5 сессий и домашний уход</span></span></a>` : ''}
-    <section class="sect"><h3>Кратко</h3><p>${typo(p.desc)}</p></section>
+  const officialContent = `<section class="sect"><h3>Кратко</h3><p>${typo(p.desc)}</p></section>
     ${peelProtocolBlock(p)}
     ${proBlock(p)}
     <section class="sect"><h3>Основные эффекты</h3><ul class="eff">${p.eff.map(e => `<li>${esc(e)}</li>`).join('')}</ul></section>
@@ -1370,7 +1432,12 @@ function vProduct(code){
     <section class="sect"><h3>Идеальный клиент</h3><p>${esc(p.ideal)}</p><div class="skin">${p.skin.map(s => `<span>${esc(s)}</span>`).join('')}</div></section>
     ${p.usage ? `<section class="sect"><details class="use"><summary>Применение</summary><p style="margin-top:8px">${typo(p.usage)}</p></details></section>` : ''}
     <section class="sect" style="border-bottom:0"><h3>INCI</h3><div class="inci">${inci}</div>
-      ${p.inci.length && SHOW_REFERENCE_TEXTS ? '<p class="note">Нажмите на любой компонент, чтобы открыть его статью. Жирным выделены активные ингредиенты.</p>' : ''}</section>
+      ${p.inci.length && SHOW_REFERENCE_TEXTS ? '<p class="note">Нажмите на любой компонент, чтобы открыть его статью. Жирным выделены активные ингредиенты.</p>' : ''}</section>`;
+  return `<div class="wrap glassy" style="${cvar(l)}">${aura(l, true)}
+    ${l.accent ? `<div class="dark">${head}</div>` : head}
+    ${['T-PAGE0009','T-PAGE0010','T-PAGE0011','T-PAGE0012','T-PAGE0013','T-PAGE0016','T-PAGE0017','T-PAGE0018','T-PAGE0019'].includes(p.code) ? `<a class="tool" href="#/diag"><span class="ic">Ae</span><span><b>Подбор формулы бустеров</b><span>Диагностика клиента за 3 минуты: протокол на 5 сессий и домашний уход</span></span></a>` : ''}
+    ${officialMaterialHtml(specialistSource('product', p.code), officialContent)}
+    ${specialistNoteHtml('product', p.code)}
   </div>`;
 }
 
@@ -2894,10 +2961,15 @@ function drawPlate(ctx, top, W, B){
   ctx.fillStyle = '#8c8c8c'; ctx.font = FONT(400, 24); ctx.textAlign = 'right'; ctx.fillText('me-ru.ru', W - 84, top + PLATE_H - 58); ctx.textAlign = 'left';
 }
 /* универсальная карточка: шапка-«элемент», заголовок, секции (текст / список / шаги) */
+function adaptationAttribution(o){
+  if (!TXT || !TXT.ovr || !TXT.ovr.size) return '';
+  return `Адаптировано специалистом · дата редакции: ${editDate(TXT.editedAt || Date.now())}\nИсточник: ${o.source || 'Материал справочника mesoestetic'}\nАвторские правки не являются официальным текстом или одобрением mesoestetic.`;
+}
 const mixHex = (a, b, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16)), A = h(a), Bc = h(b);
   return '#' + A.map((v, i) => Math.round(v * (1 - t) + Bc[i] * t).toString(16).padStart(2, '0')).join(''); };
 const loadImg = src => new Promise(res => { if (!src) return res(null); const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; setTimeout(() => res(null), 6000); });
 async function renderCard(o, plate){
+  const adapted = adaptationAttribution(o); if (adapted) o = {...o, foot: [o.foot, adapted].filter(Boolean).join('\n')};
   const B = await brandReady(), PH = await loadImg(o.photo);
   const W = 1080, P = 84, CW = W - 2 * P;
   const c = document.createElement('canvas'); c.width = W; c.height = 10; const ctx = c.getContext('2d'); let Q = 1;
@@ -3038,6 +3110,7 @@ function cardText(o){
     if (b.length){ L.push(''); if (h) L.push(h + ':'); L.push(...b); } });
   const ct = contactLines().map(ov).filter(Boolean); if (ct.length){ L.push(''); L.push(...ct); }
   if (o.foot){ const f = ov(o.foot); if (f){ L.push(''); L.push(f); } }
+  const adapted = adaptationAttribution(o); if (adapted){ L.push(''); L.push(adapted); }
   return L.join('\n').replace(/[ \t]{2,}/g, ' ');
 }
 async function shareText(text, title){
@@ -3071,7 +3144,7 @@ function shareSheet(title, card){
     box.querySelectorAll('[data-aud]').forEach(b => b.addEventListener('click', () => { vk = b.dataset.aud; box.querySelectorAll('[data-aud]').forEach(x => x.classList.toggle('on', x === b)); showMain(); preview(); }));
     box.querySelector('.sv-edit').addEventListener('click', async () => {
       await get(true); const s = S();
-      showPane(`<p class="sv-h">Измените нужные строки — они обновятся на картинке, в PDF и в сообщении. Очистите поле, чтобы убрать строку.</p>
+      showPane(`<p class="sv-h">Измените нужные строки — они обновятся на картинке, в PDF и в сообщении. Очистите поле, чтобы убрать строку.<br><b>После правки в экспорт автоматически добавятся «Адаптировано специалистом», дата и источник.</b></p>
         ${s.log.map((t, i) => `<textarea class="sv-f" data-i="${i}" rows="1" aria-label="Строка ${i + 1}">${esc(s.ovr.has(t) ? s.ovr.get(t) : t)}</textarea>`).join('')}
         <div class="sv-btns"><button type="button" class="btn" data-sv="reset">Как было</button><button type="button" class="btn pri" data-sv="done">Готово</button></div>`);
     });
@@ -3084,9 +3157,12 @@ function shareSheet(title, card){
     pane.addEventListener('click', async e => { const b = e.target.closest('[data-sv]'); if (!b) return; const a = b.dataset.sv, s = S();
       if (a === 'back') return showMain();
       if (a === 'reset' || a === 'done'){
-        if (a === 'reset') s.ovr.clear();
-        else pane.querySelectorAll('.sv-f').forEach(ta => { const o = s.log[+ta.dataset.i], v = ta.value.replace(/\s+$/, ''); if (v !== o) s.ovr.set(o, v); else s.ovr.delete(o); });
-        dropCache(); showMain(); preview(); busy.textContent = a === 'done' && s.ovr.size ? 'Изменения применены' : ''; return; }
+        if (a === 'reset'){ s.ovr.clear(); delete s.editedAt; }
+        else {
+          pane.querySelectorAll('.sv-f').forEach(ta => { const o = s.log[+ta.dataset.i], v = ta.value.replace(/\s+$/, ''); if (v !== o) s.ovr.set(o, v); else s.ovr.delete(o); });
+          if (s.ovr.size && !s.editedAt) s.editedAt = Date.now(); if (!s.ovr.size) delete s.editedAt;
+        }
+        dropCache(); showMain(); preview(); busy.textContent = a === 'done' && s.ovr.size ? 'Изменения применены · добавлена пометка об адаптации' : ''; return; }
       const text = pane.querySelector('.sv-text').value;
       if (a === 'copy'){ busy.textContent = (await copyText(text)) ? 'Текст скопирован — вставьте его в сообщение' : 'Не получилось скопировать'; return; }
       if (a === 'send'){ try { const r = await shareText(text, card.title); busy.textContent = r === 'copied' ? 'Текст скопирован — вставьте его в сообщение' : r === 'fail' ? 'Не получилось отправить' : ''; } catch (err) { busy.textContent = err.message || 'Не получилось отправить'; } }
@@ -3105,17 +3181,20 @@ function shareSheet(title, card){
 const KIND_RU = {home:'домашний уход', prof:'профессиональное применение', med:'медицинское применение'};
 function productCard(p, aud){
   const l = LINE[p.line], photo = hasPhoto(p.code) ? photoUrl(p.code) : null;
-  const base = {color: l.color, sym: l.sym, num: byLine(l.id).length, photo, kicker: l.name, en: p.en, title: p.ru, file: p.en + (aud === 'pro' ? ' для специалиста' : '')};
-  if (aud === 'pro') return {...base, kicker2: l.ru + ' · ' + KIND_RU[p.kind], meta: [p.size, p.code].filter(Boolean).join(' · '),
+  const source = specialistSource('product', p.code);
+  const base = {color: l.color, sym: l.sym, num: byLine(l.id).length, photo, kicker: l.name, en: p.en, title: p.ru, file: p.en + (aud === 'pro' ? ' для специалиста' : ''), source};
+  if (aud === 'pro') return {...base, kicker2: 'Официальный материал · ' + l.ru + ' · ' + KIND_RU[p.kind], meta: [p.size, p.code].filter(Boolean).join(' · '),
     sections: [{h: 'Кратко', text: p.desc.replace(/"([^"]*)"/g, '«$1»')}, p.how ? {h: 'Как работает формула', text: p.how} : null,
       {h: 'Основные эффекты', list: p.eff}, {h: 'Главные компоненты', text: p.act.filter(a => GL[a]).map(a => GL[a].ru).join(' · ')},
       {h: 'Кому подходит', text: p.who || (p.ideal + (p.skin.length ? '\n' + p.skin.join(' · ') : ''))},
-      p.say ? {h: 'Как сказать клиенту', text: '«' + p.say + '»'} : null], foot: 'Для специалиста · mesoestetic®'};
+      p.say ? {h: 'Как сказать клиенту', text: '«' + p.say + '»'} : null, specialistNoteExportSection('product', p.code)],
+    foot: `Официальный материал mesoestetic® · комментарий специалиста не является текстом бренда\nИсточник: ${source}`};
   // клиенту: без науки — что даст коже, простое объяснение, как пользоваться дома
   const home = p.kind === 'home';
-  return {...base, kicker2: home ? 'ваш домашний уход' : 'в вашей процедуре', meta: home ? p.size : '',
+  return {...base, kicker2: home ? 'Официальный материал · ваш домашний уход' : 'Официальный материал · в вашей процедуре', meta: home ? p.size : '',
     sections: [p.say ? {h: 'Коротко', text: p.say} : {h: 'Коротко', text: firstSentence(p.desc)}, {h: 'Что даст коже', list: p.eff},
-      home && p.usage ? {h: 'Как применять', text: (p.usage.match(/[^.!]+[.!]?/g) || []).slice(0, 2).join(' ').trim()} : null], foot: home ? 'Подобрано специалистом · mesoestetic®' : 'Профессиональный уход mesoestetic®'};
+      home && p.usage ? {h: 'Как применять', text: (p.usage.match(/[^.!]+[.!]?/g) || []).slice(0, 2).join(' ').trim()} : null],
+    foot: `${home ? 'Официальные сведения mesoestetic® · подобрано специалистом' : 'Официальные сведения mesoestetic® · профессиональный уход'}\nИсточник: ${source}`};
 }
 
 /* ══ Протоколы: шаги, экспозиция, итоговое время ═════════════════════════════════ */
@@ -3124,7 +3203,17 @@ const protoAll = () => { try { return JSON.parse(lsGet(PK) || '[]'); } catch (e)
 const protoSave = arr => lsSet(PK, JSON.stringify(arr));
 const protoGet = id => protoAll().find(x => x.id === id);
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-function protoPut(pr){ const a = protoAll(); const i = a.findIndex(x => x.id === pr.id); pr.updated = Date.now(); if (i < 0) a.unshift(pr); else a[i] = pr; protoSave(a); lsSet('proto.cur', pr.id); protoSavedMark(); }
+function protoPut(pr, opts){
+  opts = opts || {};
+  const now = Date.now();
+  if (opts.officialCopy){ pr.copiedAt = now; delete pr.adaptedAt; }
+  else if (pr.src && !opts.preserveOrigin && !pr.adaptedAt) pr.adaptedAt = now;
+  const a = protoAll(), i = a.findIndex(x => x.id === pr.id);
+  pr.updated = now;
+  if (i < 0) a.unshift(pr); else a[i] = pr;
+  protoSave(a); lsSet('proto.cur', pr.id); protoSavedMark();
+  const origin = document.getElementById('protoOrigin'); if (origin) origin.outerHTML = protoProvenanceHtml(pr);
+}
 const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg>';
 /* видимое подтверждение автосохранения: «Сохранено · только что» */
 function protoSavedMark(){ const el = $('#psaved'); if (!el) return; el.innerHTML = CHECK + '<span>Сохранено · только что</span>'; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
@@ -3156,12 +3245,21 @@ function vProtoList(){
 }
 document.addEventListener('click', e => { const t = e.target.closest('[data-ptab]'); if (t){ protoTab = t.dataset.ptab; $('#view').innerHTML = vProtoList(); } });
 const plural = (n, a, b, c) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20) ? b : c; };
+function protoProvenanceHtml(pr){
+  const official = pr.src && rpById(pr.src), adapted = !!(official && pr.adaptedAt);
+  const title = official ? (adapted ? 'Адаптировано специалистом' : 'Копия официального протокола') : (pr.recommendation ? 'Авторская рекомендация специалиста' : 'Авторский протокол специалиста');
+  const text = adapted ? 'Изменения внесены специалистом и не являются официальным протоколом или одобрением mesoestetic.' : official ? 'Официальные шаги скопированы без авторских изменений. После первой правки здесь появится пометка об адаптации.' : 'Авторский материал специалиста; не является официальным протоколом mesoestetic.';
+  const date = adapted ? pr.adaptedAt : pr.updated;
+  const source = official ? `Протокол ${official.no} «${official.title}» · ${PROTOCOL_SOURCE}` : 'Создано специалистом в приложении';
+  return `<div class="provenance ${adapted || !official ? 'adapted' : ''}" id="protoOrigin"><b>${esc(title)}</b><p>${esc(text)}</p><small>Источник: ${esc(source)}${editDate(date) ? ' · Дата редакции: ' + editDate(date) : ''}</small></div>`;
+}
 function vProto(id){
   const pr = protoGet(id); if (!pr) return vNotFound();
   const total = protoTotal(pr);
   return `<div class="wrap" id="proto" data-id="${pr.id}">
     <input class="pname" id="pname" value="${esc(pr.name)}" placeholder="Название протокола" aria-label="Название протокола" autocomplete="off">
     <p class="psaved" id="psaved" aria-live="polite">${CHECK}<span>Всё сохраняется автоматически на этом устройстве</span></p>
+    ${protoProvenanceHtml(pr)}
     ${pr.recommendation ? '' : `<div class="ptotal"><span>Сумма указанного времени<br><span id="pcount">${pr.steps.length} ${plural(pr.steps.length, 'шаг', 'шага', 'шагов')}</span></span><b id="ptotal">${protoTotalShort(pr)}</b></div>
     <p class="rnote" id="ptotalnote">${total.unknown ? `У ${total.unknown} ${plural(total.unknown, 'шага', 'шагов', 'шагов')} время не указано — введите его вручную. Сумма не является полной длительностью протокола.` : 'Сумма только введённых вручную значений; шаги без длительности не учитываются.'}</p>`}
     ${pr.recommendation ? '<p class="rnote">Рекомендация содержит только домашний уход. Добавьте средства ниже, проверьте их и отправьте клиенту.</p>' : `${warnHtml(protoWarnings(pr))}
@@ -3251,7 +3349,7 @@ function bindProto(){
     else if (a === 'done'){
       if (!pr.steps.length && !(pr.name || '').trim()){ protoSave(protoAll().filter(x => x.id !== id)); location.hash = '#/proto'; return; }
       if (!(pr.name || '').trim()) pr.name = protoAutoName();
-      protoPut(pr); protoTab = 'mine'; location.hash = '#/proto';
+      protoPut(pr, {preserveOrigin: true}); protoTab = 'mine'; location.hash = '#/proto';
       toast(`${CHECK}<span>Сохранено: «${esc(pr.name)}» · ${pr.steps.length} ${plural(pr.steps.length, 'шаг', 'шага', 'шагов')}, ${protoTotalText(pr)}</span><button type="button" class="x" aria-label="Закрыть">✕</button>`, 3500); return; }
     else if (a === 'dup'){ const c = JSON.parse(JSON.stringify(pr)); c.id = uid(); c.name = (pr.name || 'Протокол') + ' (копия)'; protoPut(c); location.hash = '#/proto/' + c.id; return; }
     else if (a === 'del'){ if (confirmDel(b)){ protoSave(protoAll().filter(x => x.id !== id)); protoTab = 'mine'; location.hash = '#/proto'; } return; }
@@ -3263,11 +3361,15 @@ function confirmDel(b){ if (b.dataset.sure){ return true; } b.dataset.sure = 1; 
 function protoCard(pr){
   const lines = [...new Set(pr.steps.map(s => s.code && PROD[s.code] && PROD[s.code].line).filter(Boolean))];
   const l = lines.length === 1 ? LINE[lines[0]] : null;
-  return {color: l ? l.color : '#231F20', sym: l ? l.sym : 'Me', kicker: 'Протокол процедуры', kicker2: l ? l.name + ' · ' + l.ru : 'mesoestetic', title: pr.name || 'Протокол',
+  const official = pr.src && rpById(pr.src), adapted = !!(official && pr.adaptedAt);
+  const source = official ? `Протокол ${official.no} «${official.title}» · ${PROTOCOL_SOURCE}` : 'Создано специалистом в приложении';
+  const kicker = official ? (adapted ? 'Адаптировано специалистом' : 'Копия официального протокола') : 'Авторский протокол специалиста';
+  const foot = adapted ? `Авторская адаптация; не является официальным протоколом или одобрением mesoestetic\nИсточник: ${source} · дата редакции: ${editDate(pr.adaptedAt)}` : official ? `Официальные шаги скопированы без авторских изменений\nИсточник: ${source}` : 'Авторский материал специалиста · не является официальным протоколом mesoestetic';
+  return {color: l ? l.color : '#231F20', sym: l ? l.sym : 'Me', kicker, kicker2: l ? l.name + ' · ' + l.ru : 'mesoestetic', title: pr.name || 'Протокол', source,
     big: ['Сумма указанного времени', protoTotalShort(pr)], meta: pr.steps.length + ' ' + plural(pr.steps.length, 'шаг', 'шага', 'шагов') + ' · ' + protoTotalText(pr), file: 'Протокол ' + (pr.name || ''),
     sections: [{h: 'Шаги', steps: pr.steps.map(s => { const p = s.code && PROD[s.code];
       return {title: p ? p.ru : s.title, sub: p ? p.en : '', note: s.note, time: hasStepMin(s) ? fmtMin(s.min) : 'не указано', color: p ? (/^#231f20$/i.test(LINE[p.line].color) ? '#231F20' : LINE[p.line].color) : '#111'}; })},
-      (pr.home || []).length ? {h: 'Домашний уход', list: pr.home.map(c => PROD[c]).filter(Boolean).map(p => p.ru + ' (' + p.en + ')')} : null]};
+      (pr.home || []).length ? {h: 'Домашний уход', list: pr.home.map(c => PROD[c]).filter(Boolean).map(p => p.ru + ' (' + p.en + ')')} : null], foot};
 }
 /* «В протокол» со страницы препарата */
 function addToProto(code){
@@ -3331,10 +3433,7 @@ function vReady(id){
   const pr = rpById(id); if (!pr) return vNotFound();
   const part = rpSeg[id] === 'home' && pr.home.length ? 'home' : 'clinic', away = rpAway(pr), total = rpTotal(pr);
   const n = rpSteps(pr, 'clinic').filter(s => s.f !== 'alt').length;
-  return `<div class="wrap" id="rp" data-id="${pr.id}">
-    <span class="gcat">${esc(pr.g)} · протокол ${esc(pr.no)}</span>
-    <h1 style="margin-top:6px">${esc(pr.title)}</h1>
-    <div class="ptotal"><span>Сумма указанных экспозиций<br>${n} ${plural(n, 'шаг', 'шага', 'шагов')}</span><b>${fmtOfficialTotal(total)}</b></div>
+  const officialContent = `<div class="ptotal"><span>Сумма указанных экспозиций<br>${n} ${plural(n, 'шаг', 'шага', 'шагов')}</span><b>${fmtOfficialTotal(total)}</b></div>
     <p class="rnote">Это не полная длительность приёма: подготовка, нанесение и шаги без времени не суммируются.${total.untimed ? ` Шагов без указанного времени: ${total.untimed}.` : ''}</p>
     ${away.length ? `<p class="rnote">Маска остаётся на коже: ${esc(rpAwayText(pr))}; снимает пациент дома.</p>` : ''}
     ${pr.course ? `<p class="rnote">Курс: ${esc(pr.course)}</p>` : ''}
@@ -3344,9 +3443,14 @@ function vReady(id){
       ${ph.steps.length ? `<ul class="rsteps">${ph.steps.map(rpStepHtml).join('')}</ul>` : ''}
       ${ph.text.length ? `<ul class="rtext">${ph.text.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}</section>`).join('')}
     ${pr.note ? `<p class="rnote" style="margin-top:18px">${esc(pr.note)}</p>` : ''}
+    <p class="note" style="margin-top:16px">По каталогу mesoestetic «Комбинированные протоколы 2026». Для каждого шага с экспозицией сохранены минимум, максимум, единица и источник; если минимум в каталоге не указан, показано «до». Окончательное решение о процедуре принимает специалист.</p>`;
+  return `<div class="wrap" id="rp" data-id="${pr.id}">
+    <span class="gcat">${esc(pr.g)} · протокол ${esc(pr.no)}</span>
+    <h1 style="margin-top:6px">${esc(pr.title)}</h1>
+    ${officialMaterialHtml(specialistSource('protocol', pr.id), officialContent)}
+    ${specialistNoteHtml('protocol', pr.id)}
     <div class="rowbtns"><button class="btn pri" type="button" data-ra="copy">Скопировать в мои протоколы</button>${canShareAll() ? '<button class="btn" type="button" data-ra="share">Поделиться</button>' : ''}
       ${pr.home.length && canShareHome() ? '<button class="btn" type="button" data-ra="home">Домашний уход клиенту</button>' : ''}</div>
-    <p class="note" style="margin-top:16px">По каталогу mesoestetic «Комбинированные протоколы 2026». Для каждого шага с экспозицией сохранены минимум, максимум, единица и источник; если минимум в каталоге не указан, показано «до». Окончательное решение о процедуре принимает специалист.</p>
   </div>`;
 }
 /* копия готового протокола в «Мои»: кабинетные шаги без альтернатив + домашний уход */
@@ -3360,22 +3464,24 @@ function rpCopy(pr){
   const home = [...new Set(rpSteps(pr, 'home').map(s => s.c).filter(Boolean))];
   const homeOrigin = Object.fromEntries(home.map(code => [code, {type: 'official', protocolId: pr.id, title: pr.title}]));
   const own = {id: uid(), name: pr.title, steps, home, homeOrigin, src: pr.id};
-  protoPut(own); return own;
+  protoPut(own, {officialCopy: true}); return own;
 }
 /* карточка «Поделиться» для готового протокола */
 function rpCard(pr){
   const steps = [];
   pr.clinic.forEach(ph => ph.steps.forEach(s => { const p = s.c && PROD[s.c]; if (s.c && !p) return;
     steps.push({title: (s.f === 'alt' ? 'или ' : '') + (p ? p.ru : s.t), sub: p ? p.en : '', note: ph.ph + (s.f && s.f !== 'alt' ? ' · ' + RFLAG[s.f] : ''), time: s.f === 'away' && s.time && s.time.min == null && s.time.max == null ? 'специалист' : (s.time ? officialStepTime(s) : 'не указано'), color: p ? lineInk(p) : '#111'}); }));
-  return {color: '#231F20', sym: 'Me', kicker: 'Протокол процедуры', kicker2: pr.g + ' · протокол ' + pr.no, title: pr.title,
+  const source = specialistSource('protocol', pr.id);
+  return {color: '#231F20', sym: 'Me', kicker: 'Официальный протокол mesoestetic', kicker2: pr.g + ' · протокол ' + pr.no, title: pr.title, source,
     big: ['Сумма указанных экспозиций', fmtOfficialTotal(rpTotal(pr))], meta: rpAway(pr).length ? 'Маска на коже: ' + rpAwayText(pr) : (pr.course || ''), file: 'Протокол ' + pr.title,
-    sections: [{h: 'Шаги', steps}], foot: 'По каталогу mesoestetic «Комбинированные протоколы 2026»'};
+    sections: [{h: 'Шаги', steps}, specialistNoteExportSection('protocol', pr.id)],
+    foot: `Официальный материал; комментарий специалиста не является текстом бренда\nИсточник: ${source}`};
 }
 const lineInk = p => /^#231f20$/i.test(LINE[p.line].color) ? '#231F20' : LINE[p.line].color;
 /* домашний уход клиенту: какие средства, когда и как */
 const firstSentence = t => { t = String(t || '').replace(/\s+/g, ' ').trim(); const m = t.match(/^.{20,170}?[.!](\s|$)/); return m ? m[0].trim() : t.slice(0, 160); };
 function homeCardFromPhases(title, phases){
-  return {color: '#231F20', sym: 'Me', kicker: 'Домашний уход', kicker2: 'официальная схема mesoestetic', title, file: 'Домашний уход ' + title,
+  return {color: '#231F20', sym: 'Me', kicker: 'Домашний уход', kicker2: 'официальная схема mesoestetic', title, file: 'Домашний уход ' + title, source: PROTOCOL_SOURCE,
     sections: phases.map(ph => {
       const ps = ph.steps.map(s => s.c && PROD[s.c]).filter(Boolean);
       const words = p => p.en.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 5 && !/^(mesoprotech|element|solution)$/.test(w));
@@ -3384,12 +3490,13 @@ function homeCardFromPhases(title, phases){
     }), foot: 'Каталог mesoestetic «Комбинированные протоколы 2026» · применение подтверждает специалист'};
 }
 function ownHomeCard(pr){
-  const ps = (pr.home || []).map(c => PROD[c]).filter(Boolean);
-  return {color: '#231F20', sym: 'Me', kicker: 'Домашний уход', kicker2: 'выбор подтверждён специалистом', title: pr.name || 'Домашний уход', file: 'Домашний уход ' + (pr.name || ''),
+  const ps = (pr.home || []).map(c => PROD[c]).filter(Boolean), official = pr.src && rpById(pr.src);
+  const source = official ? `Протокол ${official.no} «${official.title}» · ${PROTOCOL_SOURCE}` : 'Домашний уход, составленный специалистом в приложении';
+  return {color: '#231F20', sym: 'Me', kicker: 'Домашний уход', kicker2: pr.adaptedAt ? 'адаптировано специалистом' : 'выбор подтверждён специалистом', title: pr.name || 'Домашний уход', file: 'Домашний уход ' + (pr.name || ''), source,
     sections: [{h: 'Средства и применение', steps: ps.map(p => {
       const origin = homeOriginFor(pr, p.code);
       return {title: p.ru, sub: p.en, note: `${homeSourceText(origin)}. Применение: ${firstSentence(p.usage)}`, color: lineInk(p)};
-    })}], foot: 'Официальные и авторские позиции отмечены отдельно · выбор подтверждён специалистом'};
+    })}], foot: `Официальные и авторские позиции отмечены отдельно · выбор подтверждён специалистом${pr.adaptedAt ? `\nАдаптировано специалистом · дата редакции: ${editDate(pr.adaptedAt)}\nИсточник: ${source}` : ''}`};
 }
 
 /* ══ Проверка сочетаний в протоколе ══════════════════════════════════════════════ */
@@ -3501,7 +3608,7 @@ const contactLines = () => { const c = contactGet(), nm = [c.name, c.surname].fi
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.ck; if (!k) return; const c = contactGet(); c[k] = e.target.value.trim(); lsSet('contact', JSON.stringify(c)); });
 
 /* ══ Резервная копия: всё личное — в один файл и обратно ══ */
-const BK_KEYS = ['protos', 'fav', 'academy', 'academy.name', 'contact', 'theme', 'recent.view.v1'];
+const BK_KEYS = ['protos', 'fav', 'academy', 'academy.name', 'contact', 'theme', 'recent.view.v1', SPECIALIST_NOTES_KEY];
 async function backupSave(){
   const data = {app: 'mesoestetic-guide', ver: window.__APP_VER, date: new Date().toISOString(), items: {}};
   BK_KEYS.forEach(k => { const v = lsGet(k); if (v != null) data.items[k] = v; });
@@ -3510,10 +3617,21 @@ async function backupSave(){
 }
 function backupMerge(items){
   const J = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } };
-  const n = {protos: 0, fav: 0, academy: 0};
+  const n = {protos: 0, fav: 0, academy: 0, notes: 0};
   if (items.protos){ const cur = protoAll(), ids = new Set(cur.map(x => x.id)); const add = J(items.protos, []).filter(x => x && x.id && !ids.has(x.id)); n.protos = add.length; protoSave([...cur, ...add]); }
   if (items.fav){ const cur = favAll(), add = J(items.fav, []).filter(c => PROD[c] && !cur.includes(c)); n.fav = add.length; lsSet('fav', JSON.stringify([...cur, ...add])); }
   if (items.academy){ const cur = acStore(), inc = J(items.academy, {}); Object.keys(inc).forEach(t => { if (!cur[t] || (inc[t].best || 0) > (cur[t].best || 0)){ cur[t] = inc[t]; n.academy++; } }); lsSet('academy', JSON.stringify(cur)); }
+  if (items[SPECIALIST_NOTES_KEY]){
+    const cur = specialistNoteAll(), inc = J(items[SPECIALIST_NOTES_KEY], {});
+    Object.entries(inc).forEach(([key, v]) => {
+      const split = key.indexOf(':'), kind = key.slice(0, split), id = key.slice(split + 1), source = split > 0 ? specialistSource(kind, id) : '';
+      if (!source || !v || typeof v.text !== 'string' || !v.text.trim() || !Number.isFinite(+v.updatedAt) || +v.updatedAt <= 0) return;
+      if (!cur[key] || +v.updatedAt > +(cur[key].updatedAt || 0)){
+        cur[key] = {text: v.text.slice(0, 12000), updatedAt: +v.updatedAt, source: String(v.source || source).slice(0, 2000)}; n.notes++;
+      }
+    });
+    lsSet(SPECIALIST_NOTES_KEY, JSON.stringify(cur));
+  }
   if (items['academy.name'] && !lsGet('academy.name')) lsSet('academy.name', items['academy.name']);
   if (items.contact){ const cur = contactGet(), inc = J(items.contact, {}); Object.keys(inc).forEach(k => { if (!cur[k]) cur[k] = inc[k]; }); lsSet('contact', JSON.stringify(cur)); }
   return n;
@@ -3522,7 +3640,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-bk]'
 document.addEventListener('change', async e => { if (e.target.id !== 'bkFile' || !e.target.files[0]) return;
   try { const d = JSON.parse(await e.target.files[0].text()); if (d.app !== 'mesoestetic-guide' || !d.items) throw 0;
     const n = backupMerge(d.items);
-    toast(`${CHECK}<span>Восстановлено: протоколов ${n.protos}, избранного ${n.fav}, наград ${n.academy}. Совпадающие данные не дублируются.</span><button type="button" class="x" aria-label="Закрыть">✕</button>`, 5000);
+    toast(`${CHECK}<span>Восстановлено: протоколов ${n.protos}, избранного ${n.fav}, наград ${n.academy}, комментариев ${n.notes || 0}. Совпадающие данные не дублируются.</span><button type="button" class="x" aria-label="Закрыть">✕</button>`, 5000);
     route();
   } catch (err) { toast('<span>Это не файл резервной копии справочника.</span><button type="button" class="x" aria-label="Закрыть">✕</button>', 4000); }
   e.target.value = ''; });
