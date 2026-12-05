@@ -41,8 +41,9 @@ jobs:
 
       - name: Подготовить папку www
         run: |
-          mkdir -p www
+          mkdir -p www/photos
           cp index.html www/index.html
+          cp photos/mesopeel-catalogue-hero.webp www/photos/mesopeel-catalogue-hero.webp
 
       - name: Установить Node.js
         uses: actions/setup-node@v5
