@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.05.3">
+<meta name="app-version" content="2026.12.05.4">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.05.3';
+  var BUNDLED = '2026.12.05.4';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -882,58 +882,53 @@ input,select,textarea{font-size:16px}
 .peel-proto-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}.peel-proto-head>div>span{display:block;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;text-transform:uppercase;letter-spacing:.08em;color:var(--mute)}.peel-proto-head h3{margin:5px 0 0;font-size:23px;letter-spacing:-.03em}.peel-proto-head>a{font-size:12px;font-weight:700;white-space:nowrap;padding-top:4px}
 .peel-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.peel-metrics>div{padding:15px 13px;border-right:1px solid var(--rule);min-width:0}.peel-metrics>div:first-child{padding-left:0}.peel-metrics>div:last-child{border-right:0}.peel-metrics span,.acid-card-metrics span{display:block;font-size:11px;line-height:1.3;color:var(--mute);margin-bottom:6px}.peel-metrics b{display:block;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
 .peel-proto-copy{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px 20px;margin-top:20px}.peel-proto-copy h4{margin:0;font-size:13px}.peel-proto-copy p{margin:0;font-size:14px;line-height:1.55}.peel-neutral{padding-left:12px;border-left:3px solid var(--ink)}.peel-neutral.none{font-weight:700}.peel-warning{grid-column:1/-1;padding:14px 16px;background:color-mix(in srgb,#d6a800 16%,var(--paper));border:1px solid color-mix(in srgb,#d6a800 45%,var(--rule))}.peel-after{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px}.peel-after summary{cursor:pointer;font-weight:700;min-height:44px;padding-top:10px}.peel-after p{margin-top:8px}.peel-source{font-size:11.5px;line-height:1.5;color:var(--mute);margin:20px 0 0}.peel-source a{text-decoration:underline}
-.acid .ax-hero-visual img{width:66%;filter:drop-shadow(0 0 17px rgba(255,255,255,.2)) drop-shadow(24px 26px 24px rgba(0,0,0,.4))}.acid-picker{border:1px solid var(--rule);padding:24px}.acid-pick-step{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid var(--rule)}.acid-pick-step>span{display:block;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;color:var(--mute);margin-bottom:13px}.acid-choices{display:flex;flex-wrap:wrap;gap:9px}.acid-choices button{min-height:44px;padding:11px 15px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600}.acid-choices button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.acid-pick-hint{font-size:13px;color:var(--mute);margin:0}.acid-reset{min-height:44px;margin-top:18px;padding:9px 0;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer}.acid-result>span{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute);text-transform:uppercase}.acid-result>h3{font-size:25px;line-height:1.15;letter-spacing:-.035em;margin:8px 0}.acid-result>p{color:var(--mute);font-size:13px;line-height:1.5}.acid-empty{padding:20px;border:1px solid var(--rule)}.acid-empty p{color:var(--mute);line-height:1.5}
+.acid .ax-hero-visual{padding:0;background:#e9efef;border:1px solid #231f20;border-radius:0;box-shadow:none;min-height:478px}.acid .ax-hero-visual:before,.acid .ax-hero-visual:after{content:none}.acid .ax-hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:none}.acid-picker{border:1px solid var(--rule);padding:24px}.acid-pick-step{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid var(--rule)}.acid-pick-step>span{display:block;font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;color:var(--mute);margin-bottom:13px}.acid-choices{display:flex;flex-wrap:wrap;gap:9px}.acid-choices button{min-height:44px;padding:11px 15px;border:1px solid var(--rule);background:var(--paper);color:var(--ink);cursor:pointer;font-size:13px;font-weight:600}.acid-choices button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}.acid-pick-hint{font-size:13px;color:var(--mute);margin:0}.acid-reset{min-height:44px;margin-top:18px;padding:9px 0;border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer}.acid-result>span{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute);text-transform:uppercase}.acid-result>h3{font-size:25px;line-height:1.15;letter-spacing:-.035em;margin:8px 0}.acid-result>p{color:var(--mute);font-size:13px;line-height:1.5}.acid-empty{padding:20px;border:1px solid var(--rule)}.acid-empty p{color:var(--mute);line-height:1.5}
 .acid-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:25px;margin-bottom:36px}.acid-steps article{border-top:2px solid var(--ink);padding-top:13px}.acid-steps article>span{font:11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute)}.acid-steps h3{font-size:18px;line-height:1.2;margin:10px 0}.acid-steps p{font-size:13px;line-height:1.55;color:var(--mute);margin:0}.acid-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.acid-card{min-width:0;border:1px solid var(--rule);padding:21px}.acid-card.compact{margin-top:15px}.acid-card-title{display:block}.acid-card-title>span{font:10px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--mute);text-transform:uppercase;letter-spacing:.09em}.acid-card-title h3{font-size:20px;line-height:1.2;letter-spacing:-.025em;margin:7px 0 4px}.acid-card-title p{font-size:12px;color:var(--mute);margin:0}.acid-card-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 14px;padding:13px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}.acid-card-metrics b{display:block;font-size:12px;line-height:1.4;overflow-wrap:anywhere}.acid-card-course,.acid-card-neutral{font-size:12.5px;line-height:1.5}.acid-card-neutral{padding-left:10px;border-left:3px solid var(--ink)}.acid-card-neutral.none{font-weight:700}.acid-card-link{display:inline-block;min-height:44px;padding-top:12px;font-size:12px;font-weight:700}.acid-tca{padding:22px;border:2px solid var(--ink);margin-bottom:24px}.acid-tca h3{margin:0 0 9px;font-size:22px;letter-spacing:-.025em}.acid-tca p{margin:0;line-height:1.55;color:var(--mute)}.acid-source{font-size:12px;color:var(--mute);margin-top:20px}
 @media(max-width:760px){.peel-metrics{grid-template-columns:1fr 1fr}.peel-metrics>div:nth-child(2){border-right:0}.peel-metrics>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.peel-metrics>div:nth-child(3){padding-left:0}.peel-proto-head{display:block}.peel-proto-head>a{display:inline-block;margin-top:8px;min-height:44px}.acid-steps{grid-template-columns:1fr 1fr}.acid-grid{grid-template-columns:1fr}.acid-picker{padding:18px}}
+@media(max-width:760px){.acid .ax-hero-visual{min-height:345px;margin:0 14px 14px}}
 @media(max-width:420px){.peel-proto{padding:16px}.peel-proto-copy{grid-template-columns:1fr;gap:5px}.peel-proto-copy h4{margin-top:12px}.acid-steps{grid-template-columns:1fr}.acid-card{padding:17px}.acid-card-metrics{grid-template-columns:1fr}.acid-choices{display:grid;grid-template-columns:1fr}.acid-choices button{text-align:left}}
 
-/* ── рабочая главная: ежедневные действия, продолжение и недавнее */
-.dash-head{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--ink)}
-.dash-kicker{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:12px}
-.dash-head h1{margin:0 0 10px;font-size:clamp(30px,8vw,40px)}
-.dash-head .lead{font-size:16px;margin:0;max-width:48ch}
-.dash-role{display:inline-flex;align-items:center;min-height:30px;margin-top:18px;padding:4px 9px;border:1px solid var(--rule);font-size:12px;color:var(--mute)}
-.dash-catalog{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:14px;font-weight:600}
-.dash-catalog span:last-child{color:var(--mute);font-weight:400;text-align:right}
-.dash-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
-.dash-action{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:176px;padding:20px 20px 18px;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;transition:background-color .18s ease}
-.dash-action:last-child{border-right:0}
-.dash-action:hover{background:var(--soft)}
-.dash-action:active{background:var(--soft);transform:translateY(1px)}
-.dash-action svg{width:23px;height:23px;flex:none}
-.dash-action b{display:block;font-size:17px;line-height:1.22;font-weight:600;overflow-wrap:anywhere}
-.dash-action span{display:block;font-size:13px;line-height:1.45;color:var(--mute)}
-.dash-action.primary{background:var(--ink);color:var(--paper)}
-.dash-action.primary span{color:color-mix(in srgb,var(--paper) 72%,transparent)}
-.dash-action.primary:hover{background:color-mix(in srgb,var(--ink) 88%,var(--paper))}
-.dash-section{margin-top:34px}
+/* ── рабочая главная: фирменная сетка инструментов, продолжение и недавнее */
+.dashboard{max-width:1080px}
+.dash-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:28px 0 22px;border-bottom:1px solid var(--ink)}
+.dash-kicker{display:block;font-size:11px;line-height:1.4;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.dash-head h1{margin:0;font-size:clamp(34px,5vw,52px);line-height:1;letter-spacing:-.04em}
+.dash-head>p{font-size:15px;line-height:1.45;color:var(--mute);margin:0 0 2px;text-align:right}
+.dash-tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px}
+.dash-tool{position:relative;display:flex;flex-direction:column;align-items:flex-start;width:100%;min-width:0;aspect-ratio:1;padding:18px;border:3px solid var(--tool-c);border-radius:0;background:var(--paper);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer;overflow:hidden;container-type:inline-size;transition:transform .18s var(--ease),background-color .18s ease;-webkit-tap-highlight-color:transparent}
+.dash-tool:hover{transform:translateY(-3px);background:color-mix(in srgb,var(--tool-c) 8%,var(--paper))}
+.dash-tool:active{transform:translateY(0) scale(.985)}
+.dash-tool:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dash-tool-symbol{display:block;color:var(--tool-c);font-size:clamp(26px,18cqw,48px);font-weight:700;line-height:.95;letter-spacing:-.055em}
+.dash-tool-go{position:absolute;top:12px;right:14px;color:var(--tool-c);font-size:16px;line-height:1}
+.dash-tool-copy{display:block;margin-top:auto;padding-top:14px}
+.dash-tool-copy b{display:block;font-size:clamp(14px,8cqw,19px);font-weight:650;line-height:1.12;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dash-tool-copy small{display:block;margin-top:7px;font-size:clamp(10.5px,5.8cqw,13px);line-height:1.3;color:var(--mute)}
+.dash-bottom{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:start}
+.dash-section{margin-top:34px;min-width:0}
 .dash-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:10px}
 .dash-section-head h2{margin:0;font-size:20px}
 .dash-section-head>a{font-size:13px;white-space:nowrap;text-underline-offset:3px}
-.dash-resume{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:22px;background:var(--soft)}
+.dash-resume{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;padding:20px;background:var(--soft)}
 .dash-resume .dash-overline{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
-.dash-resume b{display:block;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.dash-resume b{display:block;font-size:18px;line-height:1.25;overflow-wrap:anywhere}
 .dash-resume p{margin:7px 0 0;font-size:13px;color:var(--mute)}
 .dash-resume .btn{margin:0;white-space:nowrap}
 .dash-recent{list-style:none;padding:0;margin:0}
 .dash-recent li{border-bottom:1px solid var(--rule)}
-.dash-recent a{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:76px;padding:13px 0;text-decoration:none}
+.dash-recent a{display:grid;grid-template-columns:82px minmax(0,1fr) auto;gap:12px;align-items:center;min-height:66px;padding:11px 0;text-decoration:none}
 .dash-recent a:hover .dash-recent-title{text-decoration:underline;text-underline-offset:3px}
-.dash-recent-kind{font-size:11px;line-height:1.35;color:var(--mute);text-transform:uppercase;letter-spacing:.045em}
-.dash-recent-title{display:block;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
-.dash-recent-sub{display:block;font-size:12px;line-height:1.4;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.dash-recent a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.dash-recent-kind{font-size:10px;line-height:1.35;color:var(--mute);text-transform:uppercase;letter-spacing:.045em}
+.dash-recent-title{display:block;font-size:14px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.dash-recent-sub{display:block;font-size:11.5px;line-height:1.4;color:var(--mute);margin-top:3px;overflow-wrap:anywhere}
 .dash-recent-date{font-size:11px;color:var(--faint);white-space:nowrap}
-.dash-empty{padding:24px 0;color:var(--mute);font-size:14px;line-height:1.55}
+.dash-empty{padding:22px 0;color:var(--mute);font-size:14px;line-height:1.55}
 .dash-empty a{color:var(--ink);font-weight:600}
-.dash-learning{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none}
-.dash-learning b{display:block;font-size:17px;line-height:1.3}
-.dash-learning span{display:block;margin-top:5px;color:var(--mute);font-size:13px;line-height:1.45}
-.dash-learning i{font-style:normal;font-size:22px}
-.dash-curator{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:13px;text-underline-offset:3px}
-.dash-action:focus-visible,.dash-catalog:focus-visible,.dash-recent a:focus-visible,.dash-learning:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-@media(max-width:700px){.dash-actions{grid-template-columns:1fr}.dash-action{min-height:0;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;padding:17px 8px;border-right:0;border-bottom:1px solid var(--rule)}.dash-action:last-child{border-bottom:0}.dash-action svg{grid-row:1/3;margin-top:2px}.dash-action b{font-size:16px}.dash-action span{grid-column:2}.dash-recent a{grid-template-columns:74px minmax(0,1fr);gap:12px}.dash-recent-date{display:none}}
-@media(max-width:420px){.dash-head{padding-top:22px}.dash-resume{grid-template-columns:1fr;padding:18px 16px;gap:16px}.dash-resume .btn{width:100%;justify-content:center}.dash-section-head h2{font-size:19px}.dash-section-head>a{font-size:12px}.dash-catalog{align-items:flex-start;flex-direction:column;gap:3px;padding:14px 0}.dash-catalog span:last-child{text-align:left}}
-@media(prefers-reduced-motion:reduce){.dash-action{transition:none}}
+@media(max-width:900px){.dash-tools{grid-template-columns:repeat(3,minmax(0,1fr))}.dash-bottom{grid-template-columns:1fr;gap:0}}
+@media(max-width:700px){.dash-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:16px}.dash-head{padding-top:24px}.dash-recent a{grid-template-columns:74px minmax(0,1fr)}.dash-recent-date{display:none}}
+@media(max-width:420px){.dashboard{padding:0 14px}.dash-head{padding:22px 0 16px}.dash-head>p{display:none}.dash-head h1{font-size:36px}.dash-tool{padding:11px;border-width:2px}.dash-tool-go{top:8px;right:9px;font-size:13px}.dash-tool-copy{padding-top:10px}.dash-tool-copy small{margin-top:5px}.dash-resume{grid-template-columns:1fr;padding:18px 16px;gap:16px}.dash-resume .btn{width:100%;justify-content:center}.dash-section-head h2{font-size:19px}.dash-section-head>a{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.dash-tool{transition:none}}
 
 </style>
 </head>
@@ -966,9 +961,9 @@ try { var _d = new Date(), _k = _d.getFullYear() + '-' + (_d.getMonth() + 1) + '
 <nav class="tabs" aria-label="Разделы"><div class="wrap">
   <a href="#/" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10M9.5 20v-6h5v6"/></svg>Главная</a>
   <a href="#/lines" data-t="lines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg>Линии</a>
+  <a href="#/glossary" data-t="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4.5h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v15h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4z"/><path d="M12 5.5v15"/></svg>Глоссарий</a>
   <a href="#/search" data-t="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Поиск</a>
   <a href="#/proto" data-t="proto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2M9.5 2.5h5"/></svg>Протоколы</a>
-  <a href="#/academy" data-t="academy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="16"/><path d="M8 14.5V8.5l4 3.5 4-3.5v6"/><path d="M8 19l-1.5 3M16 19l1.5 3"/></svg>Академия</a>
 </div></nav>
 
 <script>
@@ -1023,9 +1018,12 @@ function canShareProtocol(pr){
 function accessApply(){
   const guest=accessRole()==='guest', tabs=document.querySelector('.tabs .wrap'), nav=document.querySelector('.tabs');
   document.body.dataset.role=accessRole();
-  document.querySelectorAll('.tabs a[data-t="home"],.tabs a[data-t="lines"],.tabs a[data-t="search"],.tabs a[data-t="proto"],.tabs a[data-t="academy"]').forEach(a => { a.hidden=guest; });
+  const tabLinks=[...document.querySelectorAll('.tabs a[data-t]')];
+  tabLinks.forEach(a => {
+    a.hidden=guest || (a.dataset.t==='academy' && !SHOW_ACADEMY_TESTS) || (a.dataset.t==='glossary' && !SHOW_REFERENCE_TEXTS);
+  });
   if (nav) nav.hidden=guest;
-  if (tabs) tabs.style.setProperty('--tab-count',guest ? '1' : '5');
+  if (tabs) tabs.style.setProperty('--tab-count',guest ? '1' : String(tabLinks.filter(a=>!a.hidden).length));
 }
 const ACCESS_ALPH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 const accessCompact = v => String(v || '').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -1064,7 +1062,7 @@ function vAccess(){
       <p class="access-error" id="accessError" role="alert" aria-live="polite"></p>
       <button class="btn pri" type="submit">Активировать код</button>
     </form>
-    ${r!=='guest' ? `<div class="rowbtns"><button class="btn" type="button" data-access="logout">Выйти из роли</button>${canGenerateCodes() ? '<a class="btn role-link" href="#/generator">Генератор кодов</a>' : ''}</div>` : ''}
+    ${r!=='guest' ? `<div class="rowbtns"><button class="btn" type="button" data-access="logout">Выйти из роли</button></div>` : ''}
     <h2>Возможности ролей</h2>
     <div class="role-list static">${['cosmetologist','manager','curator'].map(k => `<button type="button" tabindex="-1" aria-hidden="true"><b>${esc(ACCESS_ROLES[k].name)}</b><span>${esc(ACCESS_ROLES[k].text)}</span></button>`).join('')}</div>
   </div>`;
@@ -1103,7 +1101,9 @@ document.addEventListener('click',async e=>{
 /* ── views
    Длинные справочные и маркетинговые тексты скрыты только в интерфейсе.
    Данные и реализация сохранены: для возврата достаточно включить флаг. */
-const SHOW_REFERENCE_TEXTS = false;
+const SHOW_REFERENCE_TEXTS = true;
+/* Тесты «Академии» сохранены вместе с прогрессом, но скрыты из интерфейса. */
+const SHOW_ACADEMY_TESTS = false;
 function tile(l, big, i){
   const n = byLine(l.id).length;
   const k = i || DATA.lines.indexOf(l);
@@ -1196,7 +1196,7 @@ function vLine(id){
   const ps = byLine(id), home = ps.filter(p => p.kind === 'home'), prof = ps.filter(p => p.kind !== 'home');
   let s = segState[id] || (prof.length ? 'prof' : 'home');
   const heroInner = `<div class="hero">${tile(l, true)}<div><h1>${esc(l.name)}</h1><div class="ru">${esc(l.ru)}</div></div></div>
-      ${SHOW_REFERENCE_TEXTS ? `<p class="lead" style="margin-top:18px">${esc(l.intro)}</p>` : ''}
+      ${SHOW_REFERENCE_TEXTS && !guest ? `<p class="lead" style="margin-top:18px">${esc(l.intro)}</p>` : ''}
       ${guest ? '' : `${SHOW_REFERENCE_TEXTS ? `<h3>Для кого</h3><ul class="who">${l.who.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
       ${id === 'age-element' ? `<a class="tool" href="#/diag"><span class="ic">Ae</span><span><b>Подбор формулы бустеров</b><span>Диагностика клиента за 3 минуты: протокол на 5 сессий и домашний уход</span></span></a>` : ''}
       ${id === 'mesoprof' ? `<a class="tool" href="#/xprof"><span class="ic">Xp</span><span><b>Генератор коктейлей x.prof</b><span>Диагностика по зоне и задаче: официальная формула, методика, курс и ограничения</span></span></a>` : ''}
@@ -1283,7 +1283,7 @@ function vAcid(){
   const professional = ['T-PPEL0007','T-PPEL0006','T-PPEL0004','T-PPEL0005'];
   const medical = ['T-MPEL0054','T-MPEL0052','T-MPEL0051','T-MPEL0053','T-MPEL0049','T-MPEL0048','T-MPEL0058','T-MPEL0050','T-MPEL0055','T-MPEL0056','T-MPEL0057'];
   return `<div class="ax acid">
-    <section class="ax-hero" aria-labelledby="acidTitle"><div class="ax-hero-copy"><span class="ax-kicker">Химические пилинги · mesoestetic</span><h1 id="acidTitle">mesopeel<span>ацидотерапия.<br>Протокол без догадок.</span></h1><p>Professional для косметолога и Medical MD для врача: официальные показания, подготовка, слои, объём, экспозиция, нейтрализация и реабилитация.</p><div class="ax-hero-tags"><span>2 категории</span><span>15 протоколов</span><span>TCA отдельно</span></div></div><figure class="ax-hero-visual"><img src="${photoUrl('T-PPEL0007')}" alt="mesopeel jessner pro" width="1000" height="1000"></figure></section>
+    <section class="ax-hero" aria-labelledby="acidTitle"><div class="ax-hero-copy"><span class="ax-kicker">Химические пилинги · mesoestetic</span><h1 id="acidTitle">mesopeel<span>ацидотерапия.<br>Протокол без догадок.</span></h1><p>Professional для косметолога и Medical MD для врача: официальные показания, подготовка, слои, объём, экспозиция, нейтрализация и реабилитация.</p><div class="ax-hero-tags"><span>2 категории</span><span>15 протоколов</span><span>TCA отдельно</span></div></div><figure class="ax-hero-visual acid-hero-visual"><img src="photos/mesopeel-catalogue-hero.webp" alt="Флаконы mesopeel в фирменной рамке из официального каталога professional" width="1245" height="1450"></figure></section>
     <nav class="ax-nav" aria-label="Разделы ацидотерапии"><button type="button" data-ax-go="acidPick">Подбор</button><button type="button" data-ax-go="acidProfessional">Professional</button><button type="button" data-ax-go="acidMedical">Medical MD</button><button type="button" data-ax-go="acidPreparation">Подготовка</button><button type="button" data-ax-go="acidSafety">Безопасность</button><button type="button" data-ax-go="acidRecovery">Реабилитация</button></nav>
     <div class="ax-specs"><div class="ax-spec"><b>4</b><span>professional для косметолога</span></div><div class="ax-spec"><b>11</b><span>medical MD для врача</span></div><div class="ax-spec"><b>2 × 5</b><span>слоя по 5 минут · общая схема professional</span></div><div class="ax-spec"><b>3</b><span>TCA-пилинга без нейтрализующего спрея</span></div></div>
     <section class="ax-section" id="acidPick"><div class="ax-section-head"><span class="ax-label">01 / Навигатор</span><h2>Задача → зона →<br>категория.</h2><p>Дерево решений использует только официальные показания. Результат — ссылки на протоколы для оценки специалистом, а не автоматическое назначение.</p></div><div class="acid-picker" id="acidPicker">${acidPickerHtml()}</div></section>
@@ -1610,6 +1610,7 @@ function vSettings(){
       <div class="row col"><span>Плашки линий<small>«Авто»: металл в светлой теме, жидкое стекло в тёмной</small></span><div class="seg3 seg4" role="radiogroup" aria-label="Стиль плашек">${[['auto','Авто'],['metal','Металл'],['glass','Стекло'],['liquid','Жидкое стекло']].map(([k,t]) => `<button type="button" role="radio" data-ts-set="${k}" class="${tilePref() === k ? 'on' : ''}" aria-checked="${tilePref() === k}">${t}</button>`).join('')}</div></div>
       <div class="row col"><span>Ваши контакты в картинках и PDF<small>Печатаются внизу каждой карточки, которую вы отправляете клиенту</small></span>
         <div class="cform">${CONTACT_F.map(([k, t, ph, ac]) => `<label><span>${t}</span><input data-ck="${k}" value="${esc(contactGet()[k] || '')}" placeholder="${ph}" autocomplete="${ac}"></label>`).join('')}</div></div>
+      ${canGenerateCodes() ? `<div class="row"><span>Генератор кодов доступа<small>Создание кодов для косметолога, менеджера и куратора.</small></span><a class="btn sm role-link" href="#/generator">Открыть</a></div>` : ''}
       ${canGenerateCodes() ? `<div class="row col"><span>Полная спецификация<small>Актуальный каталог, полные INCI, линии и поля исходной спецификации — в одном файле Excel.</small></span>
         <div class="rowbtns" style="margin:0"><button class="btn sm" type="button" data-spec-export>Выгрузить Excel (.xlsx)</button></div></div>` : ''}
       <div class="row col"><span>Резервная копия<small>Свои протоколы, избранное, награды академии и контакты — в один файл. Сохраните его перед переустановкой или сменой телефона.</small></span>
@@ -2299,24 +2300,35 @@ function dashLearning(){
 }
 function vDashboard(){
   if(accessRole()==='guest') return vCatalog();
-  const role=ACCESS_ROLES[accessRole()], pr=dashCurrentProtocol(), learn=dashLearning();
-  const recent=dashRecentAll().map(dashRecentInfo).filter(Boolean).slice(0,5);
+  const pr=dashCurrentProtocol();
+  const recent=dashRecentAll().map(dashRecentInfo).filter(Boolean).slice(0,4);
   const homeCount=pr?(pr.home||[]).length:0;
+  const tools=[
+    {href:'#/search',symbol:'01',color:'#231F20',title:'Подобрать по задаче',sub:'По запросу и типу кожи'},
+    {href:'#/diag',symbol:'Ae',color:LINE['age-element'].color,title:'age element®',sub:'Диагностика бустеров'},
+    {href:'#/xprof',symbol:'Xp',color:LINE.mesoprof.color,title:'x.prof',sub:'Генератор коктейлей'},
+    {href:'#/acid',symbol:'Pe',color:LINE.mesopeel.color,title:'mesopeel®',sub:'Ацидотерапия и подбор'},
+    {href:'#/axion',symbol:'Ax',color:'#007F9E',title:'Axion',sub:'Микронидлинг и параметры'},
+    {action:'protocol',symbol:'06',color:'#231F20',title:'Новый протокол',sub:'Собрать процедуру'},
+    {action:'recommendation',symbol:'07',color:'#231F20',title:'Рекомендация',sub:'Домашний уход клиенту'},
+    {href:'#/lines',symbol:'Me',color:'#231F20',title:'Каталог препаратов',sub:DATA.products.length+' препаратов · '+DATA.lines.length+' линий'}
+  ];
+  const tool=t=>{
+    const body=`<span class="dash-tool-symbol">${esc(t.symbol)}</span><span class="dash-tool-go" aria-hidden="true">→</span><span class="dash-tool-copy"><b>${esc(t.title)}</b><small>${esc(t.sub)}</small></span>`;
+    const attrs=`class="dash-tool" style="--tool-c:${MONO(t.color)}"`;
+    return t.href?`<a ${attrs} href="${t.href}">${body}</a>`:`<button ${attrs} type="button" data-dash-new="${t.action}">${body}</button>`;
+  };
   return `<div class="wrap dashboard">
-    <header class="dash-head"><span class="dash-kicker">Ежедневная работа · mesoestetic</span><h1>Рабочий стол</h1><p class="lead">Подбор препаратов, протоколы и рекомендации — в одном месте.</p><span class="dash-role">${esc(role.name)}</span>${canGenerateCodes()?'<br><a class="dash-curator" href="#/generator">Генератор кодов доступа →</a>':''}</header>
-    <a class="dash-catalog" href="#/lines"><span>Весь каталог препаратов</span><span>${DATA.products.length} препаратов · ${DATA.lines.length} линий →</span></a>
-    <div class="dash-actions" aria-label="Быстрые действия">
-      <a class="dash-action primary" href="#/search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><b>Подобрать по задаче</b><span>Тип кожи, запрос, эффект и применение</span></a>
-      <button class="dash-action" type="button" data-dash-new="protocol">${IC.plus}<b>Новый протокол</b><span>Собрать процедуру и указать время</span></button>
-      <button class="dash-action" type="button" data-dash-new="recommendation">${IC.share}<b>Создать рекомендацию</b><span>Домашний уход и материал для клиента</span></button>
+    <header class="dash-head"><div><span class="dash-kicker">mesoestetic · для ежедневной работы</span><h1>Инструменты</h1></div><p>Подбор, процедуры<br>и рекомендации.</p></header>
+    <div class="dash-tools" aria-label="Рабочие инструменты">${tools.map(tool).join('')}</div>
+    <div class="dash-bottom">
+      <section class="dash-section"><div class="dash-section-head"><h2>Продолжить протокол</h2><a href="#/proto">Все протоколы</a></div>
+        ${pr?`<div class="dash-resume"><div><span class="dash-overline">${pr.recommendation?'Рекомендация клиенту':'Последнее сохранение на этом устройстве'}</span><b>${esc(pr.name||'Без названия')}</b><p>${pr.recommendation?homeCount+' '+plural(homeCount,'средство','средства','средств'):pr.steps.length+' '+plural(pr.steps.length,'шаг','шага','шагов')+' · '+protoTotalShort(pr)}${pr.updated?' · '+new Date(pr.updated).toLocaleDateString('ru-RU'):''}</p></div><a class="btn pri" href="#/proto/${pr.id}">Продолжить</a></div>`:`<div class="dash-resume"><div><b>Создайте первый протокол</b><p>Или откройте официальную схему и скопируйте её в свои протоколы.</p></div><button class="btn pri" type="button" data-dash-new="protocol">Создать</button></div>`}
+      </section>
+      <section class="dash-section"><div class="dash-section-head"><h2>Недавно открытые</h2><a href="#/lines">Каталог</a></div>
+        ${recent.length?`<ul class="dash-recent">${recent.map(r=>`<li><a href="${r.href}"><span class="dash-recent-kind">${esc(r.kind)}</span><span><span class="dash-recent-title">${esc(r.title)}</span><span class="dash-recent-sub">${esc(r.sub)}</span></span><span class="dash-recent-date">${dashDate(r.at)}</span></a></li>`).join('')}</ul>`:'<p class="dash-empty">Здесь появятся открытые препараты, протоколы и инструменты. Начните с <a href="#/lines">каталога</a> или <a href="#/search">подбора по задаче</a>.</p>'}
+      </section>
     </div>
-    <section class="dash-section"><div class="dash-section-head"><h2>Продолжить протокол</h2><a href="#/proto">Все протоколы</a></div>
-      ${pr?`<div class="dash-resume"><div><span class="dash-overline">${pr.recommendation?'Рекомендация клиенту':'Последнее сохранение на этом устройстве'}</span><b>${esc(pr.name||'Без названия')}</b><p>${pr.recommendation?homeCount+' '+plural(homeCount,'средство','средства','средств'):pr.steps.length+' '+plural(pr.steps.length,'шаг','шага','шагов')+' · '+protoTotalShort(pr)}${pr.updated?' · '+new Date(pr.updated).toLocaleDateString('ru-RU'):''}</p></div><a class="btn pri" href="#/proto/${pr.id}">Продолжить</a></div>`:`<div class="dash-resume"><div><b>Создайте первый протокол</b><p>Или откройте официальную схему и скопируйте её в свои протоколы.</p></div><button class="btn pri" type="button" data-dash-new="protocol">Создать</button></div>`}
-    </section>
-    <section class="dash-section"><div class="dash-section-head"><h2>Недавно открытые</h2><a href="#/lines">Каталог</a></div>
-      ${recent.length?`<ul class="dash-recent">${recent.map(r=>`<li><a href="${r.href}"><span class="dash-recent-kind">${esc(r.kind)}</span><span><span class="dash-recent-title">${esc(r.title)}</span><span class="dash-recent-sub">${esc(r.sub)}</span></span><span class="dash-recent-date">${dashDate(r.at)}</span></a></li>`).join('')}</ul>`:'<p class="dash-empty">Здесь появятся открытые препараты, протоколы и инструменты. Начните с <a href="#/lines">каталога</a> или <a href="#/search">подбора по задаче</a>.</p>'}
-    </section>
-    <section class="dash-section"><div class="dash-section-head"><h2>Продолжить обучение</h2><a href="#/academy">Академия</a></div><a class="dash-learning" href="${learn.href}"><span><b>${esc(learn.title)}</b><span>${esc(learn.sub)}</span></span><i aria-hidden="true">→</i></a></section>
   </div>`;
 }
 document.addEventListener('click',e=>{
@@ -2381,6 +2393,7 @@ function route(){
   if (h === '#journey'){ const j = $('#journey'); if (j) j.scrollIntoView(); else location.hash = '#/line/cosmelan'; return; }
   const [, routeA] = parse(h);
   if (!SHOW_REFERENCE_TEXTS && ['glossary','g','cx'].includes(routeA)){ location.replace('#/'); return; }
+  if (!SHOW_ACADEMY_TESTS && ['academy','test'].includes(routeA)){ location.replace('#/'); return; }
   if ((accessRole()==='guest' && ACCESS_PROTECTED.has(routeA)) || (routeA==='generator' && !canGenerateCodes())){ location.replace('#/access'); return; }
   if (menuOpen()) toggleMenu(false);
   closeSheet();
