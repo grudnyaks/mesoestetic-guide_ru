@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.05.10">
+<meta name="app-version" content="2026.12.05.11">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.05.10';
+  var BUNDLED = '2026.12.05.11';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -613,59 +613,6 @@ input,select,textarea{font-size:16px}
 .phframe::after{content:"";position:absolute;inset:-60%;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.55) 50%,transparent 58%);transform:translateX(-110%);animation:sheen 9s ease-in-out 1.2s infinite}
 @keyframes phIn{from{opacity:0;transform:scale(.96)}}
 :root[data-theme="dark"] .phframe{--c:var(--c)}
-/* Эталонная карточка: стабильная область фото, лёгкое превью и полноэкранный просмотр */
-.phframe[data-photo-frame]{aspect-ratio:4/3}
-.phload{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(105deg,#f2f2f2 20%,#fafafa 38%,#f2f2f2 56%);background-size:220% 100%;animation:phLoad 1.35s linear infinite;transition:opacity .2s ease,visibility .2s}
-.phframe.is-loaded .phload{opacity:0;visibility:hidden}
-.phzoom{position:absolute;inset:0;z-index:4;width:100%;height:100%;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;color:#111;cursor:zoom-in;border-radius:0;-webkit-tap-highlight-color:transparent}
-.phzoom:focus-visible{outline:3px solid #111;outline-offset:-14px}
-.phframe img{position:relative;z-index:1;width:84%;height:84%;object-fit:contain;margin:8% 0 0;opacity:0;transition:opacity .24s ease;animation:none}
-.phframe.is-loaded img{opacity:1}
-.phframe.is-full img{animation:phIn .35s var(--ease) both}
-.phzoom-hint{position:absolute;right:12px;bottom:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 8px;border:1px solid rgba(0,0,0,.28);background:rgba(255,255,255,.88);font-size:11px;font-weight:600;line-height:1;letter-spacing:.02em}
-.phzoom-hint svg{width:14px;height:14px}
-@keyframes phLoad{to{background-position:-220% 0}}
-.pc-nav{position:relative;z-index:12;margin:0 0 2px;border-bottom:1px solid var(--rule);background:var(--paper)}
-.pc-nav-track{display:flex;align-items:stretch;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.pc-nav-track::-webkit-scrollbar{display:none}
-.pc-nav button{flex:none;min-height:46px;padding:0 13px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--mute);font:inherit;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
-.pc-nav button:first-child{padding-left:0}.pc-nav button:last-child{padding-right:0}
-.pc-nav button.on{color:var(--ink);border-bottom-color:var(--c,var(--ink))}
-.pc-nav button:focus-visible{outline:2px solid var(--ink);outline-offset:-3px}
-.sect[id],[id="pc-note"]{scroll-margin-top:112px}
-.sect[id]:focus,[id="pc-note"]:focus{outline:2px solid var(--c,var(--ink));outline-offset:5px}
-.inci-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
-.inci-copy{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:8px 0;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
-.inci-copy svg{width:16px;height:16px}.inci-copy.done{border-bottom-color:transparent;color:var(--mute)}
-.inci-copy:focus-visible,.inci-clear:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.inci-search{position:relative;display:flex;align-items:center;gap:9px;min-height:46px;padding:0 42px 0 12px;box-sizing:border-box;border:1px solid var(--rule);background:var(--paper);color:var(--mute)}
-.inci-search>svg{width:18px;height:18px;flex:none}
-.inci-search input{width:100%;min-width:0;height:44px;padding:0;border:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;-webkit-appearance:none}
-.inci-search:focus-within{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.inci-search input:focus-visible{outline:none}
-.inci-clear{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--mute);font-size:21px;cursor:pointer}
-.inci-clear[hidden]{display:none}
-.inci-status{min-height:20px;margin:8px 0 10px;color:var(--mute);font-size:12px;line-height:1.45}
-.inci-item[hidden],.inci-sec[hidden]{display:none!important}
-.inci-item{display:inline}.inci-item::after{content:", "}.inci-item.last::after{content:""}
-.inci-item mark{background:color-mix(in srgb,var(--c,var(--ink)) 20%,transparent);color:inherit;padding:0}
-.product-lightbox{position:fixed;inset:0;z-index:90;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#101010;color:#fff;opacity:0;transition:opacity .2s ease}
-.product-lightbox.open{opacity:1}
-.pl-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 10px max(20px,env(safe-area-inset-left,0px));border-bottom:1px solid rgba(255,255,255,.18)}
-.pl-title{min-width:0}.pl-title b{display:block;font-size:15px;overflow-wrap:anywhere}.pl-title small{display:block;margin-top:3px;color:#bcbcbc;font-size:12px;overflow-wrap:anywhere}
-.pl-close{flex:none;width:46px;height:46px;border:1px solid rgba(255,255,255,.55);border-radius:0;background:none;color:#fff;font-size:25px;line-height:1;cursor:pointer}
-.pl-close:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.pl-stage{position:relative;min-height:0;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden}
-.pl-stage img{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .2s ease}
-.product-lightbox.is-loaded .pl-stage img{opacity:1}
-.pl-loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#c7c7c7;font-size:13px;pointer-events:none}
-.product-lightbox.is-loaded .pl-loading{display:none}
-.product-lightbox.is-error .pl-loading{display:flex;padding:32px;text-align:center}
-.pl-foot{margin:0;padding:12px 20px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,255,255,.18);color:#bcbcbc;font-size:12px;line-height:1.45;text-align:center}
-body.photo-open{overflow:hidden}
-@media(min-width:700px){.pc-nav{position:sticky;top:52px}.pc-nav-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible}.pc-nav button,.pc-nav button:first-child,.pc-nav button:last-child{min-height:42px;padding:0 8px;text-align:left}.sect[id],[id="pc-note"]{scroll-margin-top:156px}.phframe[data-photo-frame]{width:min(100%,420px)}.inci-search{width:min(100%,520px)}.pl-stage{padding:28px 52px}}
-@media(max-width:699px){.pc-nav{position:sticky;top:52px}.pc-nav-track{margin-right:-20px;padding-right:20px}.inci-tools{align-items:flex-start;flex-direction:column-reverse;gap:8px}.inci-search{width:100%}.inci-copy{min-height:36px}.pl-stage{padding:12px}}
-@media(prefers-reduced-motion:reduce){.phload{animation:none}.phframe::after{animation:none}.phframe img,.phload,.product-lightbox,.pl-stage img{transition:none!important;animation:none!important}.sect[id]{scroll-behavior:auto}}
 .pro summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding-bottom:12px}
 .pro summary::-webkit-details-marker{display:none}
 .pro summary span{font-weight:600;font-size:17px}
@@ -1305,70 +1252,13 @@ const hasPhoto = code => (DATA.photos || []).includes(code);
 const photoUrl = (code, small) => PHOTO_BASE + (small ? 'sm/' : '') + code + '.webp';
 function photoFrame(p, l){
   if (!hasPhoto(p.code)) return '';
-  return `<div class="phframe" style="${cvar(l)}" data-photo-frame="${p.code}"><span class="s">${l.sym}</span><span class="n">${byLine(l.id).length}</span><span class="phload" aria-hidden="true"></span>
-    <button class="phzoom" type="button" data-photo-zoom="${p.code}" aria-label="Увеличить фотографию: ${esc(p.ru)}"><img src="${photoUrl(p.code, true)}" data-full="${photoUrl(p.code)}" alt="${esc(p.ru)} — упаковка" loading="eager" fetchpriority="high" decoding="async"><span class="phzoom-hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5h5M10.5 8v5"/></svg>Увеличить</span></button></div>`;
-}
-let productLightboxClose = null;
-function closeProductPhoto(restore = true){
-  const fn = productLightboxClose; if (!fn) return false;
-  fn(restore); return true;
-}
-function openProductPhoto(code){
-  const p = PROD[code]; if (!p || !hasPhoto(code)) return;
-  closeProductPhoto(false);
-  const trigger = document.activeElement, scrollY = window.scrollY, l = LINE[p.line];
-  const el = document.createElement('div'); el.className = 'product-lightbox';
-  el.innerHTML = `<div class="pl-head"><div class="pl-title" id="plTitle"><b>${esc(p.ru)}</b><small>${esc(p.en)} · ${esc(l.name)}</small></div><button class="pl-close" type="button" aria-label="Закрыть увеличенную фотографию">×</button></div>
-    <div class="pl-stage"><span class="pl-loading" role="status">Загружаем фотографию…</span><img src="${photoUrl(code)}" alt="${esc(p.ru)} — увеличенная фотография упаковки"></div>
-    <p class="pl-foot" id="plHint">Нажмите Esc или кнопку «Закрыть», чтобы вернуться в то же место карточки.</p>`;
-  el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-labelledby', 'plTitle'); el.setAttribute('aria-describedby', 'plHint');
-  document.body.appendChild(el); document.body.classList.add('photo-open');
-  const img = el.querySelector('img'), loading = el.querySelector('.pl-loading'), closeBtn = el.querySelector('.pl-close');
-  const loaded = () => { el.classList.add('is-loaded'); };
-  img.addEventListener('load', loaded);
-  img.addEventListener('error', () => { el.classList.add('is-loaded', 'is-error'); img.style.opacity = '0'; loading.textContent = 'Не удалось загрузить фотографию. Попробуйте открыть её позже.'; });
-  let closed = false, timer = 0;
-  const onKey = e => {
-    if (e.key === 'Escape'){ e.preventDefault(); close(); }
-    if (e.key === 'Tab'){ e.preventDefault(); closeBtn.focus(); }
-  };
-  const close = (restore = true) => {
-    if (closed) return; closed = true; productLightboxClose = null;
-    document.removeEventListener('keydown', onKey, true); clearTimeout(timer);
-    el.classList.remove('open'); document.body.classList.remove('photo-open');
-    const finish = () => {
-      el.remove();
-      if (restore){ window.scrollTo(0, scrollY); if (trigger && trigger.isConnected) trigger.focus({preventScroll:true}); else $('#view').focus({preventScroll:true}); }
-    };
-    if (RM.matches) finish(); else timer = setTimeout(finish, 200);
-  };
-  productLightboxClose = close;
-  closeBtn.addEventListener('click', () => close());
-  el.querySelector('.pl-stage').addEventListener('click', e => { if (e.target !== img) close(); });
-  document.addEventListener('keydown', onKey, true);
-  requestAnimationFrame(() => { el.classList.add('open'); closeBtn.focus({preventScroll:true}); });
-  if (img.complete && img.naturalWidth) loaded();
-}
-function bindProductPhotos(){
-  document.querySelectorAll('[data-photo-frame]').forEach(frame => {
-    const img = frame.querySelector('img'); if (!img || img.dataset.bound) return;
-    img.dataset.bound = '1'; const full = img.dataset.full;
-    const show = () => frame.classList.add('is-loaded');
-    img.addEventListener('load', show);
-    img.addEventListener('error', () => {
-      if (img.dataset.fullFallback){ frame.remove(); return; }
-      img.dataset.fullFallback = '1'; img.src = full;
-    });
-    if (img.complete){ if (img.naturalWidth) show(); else if (!img.dataset.fullFallback){ img.dataset.fullFallback = '1'; img.src = full; } }
-    const pre = new Image();
-    pre.onload = () => { if (!frame.isConnected) return; img.dataset.fullFallback = '1'; img.src = full; frame.classList.add('is-full'); show(); };
-    pre.src = full;
-  });
+  return `<div class="phframe" style="${cvar(l)}"><span class="s">${l.sym}</span><span class="n">${byLine(l.id).length}</span>
+    <img src="${photoUrl(p.code)}" alt="${esc(p.ru)} — упаковка" loading="eager" decoding="async" onerror="this.closest('.phframe').remove()"></div>`;
 }
 /* «Для профессионала»: как работает формула, кому подходит, фраза для клиента с копированием */
 function proBlock(p){
   if (!SHOW_REFERENCE_TEXTS || (!p.how && !p.who && !p.say)) return '';
-  return `<details class="pro sect" id="pc-professional" tabindex="-1"><summary><span>Для профессионала</span><small>как работает формула · кому подходит · что сказать клиенту</small></summary>
+  return `<details class="pro sect"><summary><span>Для профессионала</span><small>как работает формула · кому подходит · что сказать клиенту</small></summary>
     ${p.how ? `<h4>Как работает формула</h4><p>${esc(p.how)}</p>` : ''}
     ${p.who ? `<h4>Кому подходит лучше всего</h4><p>${esc(p.who)}</p>` : ''}
     ${p.say ? `<div class="say"><h4>Как сказать клиенту</h4><q>${esc(p.say)}</q><button type="button" class="btn sm" data-copy="${esc(p.say)}">Скопировать фразу</button></div>` : ''}
@@ -1470,7 +1360,7 @@ function peelProtocolBlock(p){
   const pr = PEEL_PROTOCOLS[p.code];
   if (!pr) return '';
   const neutralLabel = {none:'Запрещена', conditional:'По реакции кожи', required:'По протоколу'}[pr.neutralType];
-  return `<section class="sect peel-proto" id="pc-peel" tabindex="-1" data-peel-protocol="${p.code}"><div class="peel-proto-head"><div><span>Официальный протокол · ${p.kind === 'med' ? 'Medical MD' : 'Professional'}</span><h3>Слои, экспозиция и завершение</h3></div><a href="#/acid">Ацидотерапия →</a></div>
+  return `<section class="sect peel-proto" data-peel-protocol="${p.code}"><div class="peel-proto-head"><div><span>Официальный протокол · ${p.kind === 'med' ? 'Medical MD' : 'Professional'}</span><h3>Слои, экспозиция и завершение</h3></div><a href="#/acid">Ацидотерапия →</a></div>
     <div class="peel-metrics"><div><span>Слои</span><b>${esc(pr.layers)}</b></div><div><span>Экспозиция</span><b>${esc(pr.time)}</b></div><div><span>Объём</span><b>${esc(pr.volume)}</b></div><div><span>Нейтрализация</span><b>${esc(neutralLabel)}</b></div></div>
     <div class="peel-proto-copy"><h4>Нанесение</h4><p>${esc(pr.application)}</p><h4>Завершение пилинга</h4><p class="peel-neutral ${pr.neutralType}">${esc(pr.neutral)}</p><h4>Курс</h4><p>${esc(pr.course)}</p>${pr.warning ? `<p class="peel-warning"><b>Особое правило:</b> ${esc(pr.warning)}</p>` : ''}${pr.after ? `<details class="peel-after"><summary>Особая реабилитация</summary><p>${esc(pr.after)}</p></details>` : ''}</div>
     <p class="peel-source">${esc(pr.source)}. Общие этапы подготовки, восстановления и защиты — в <a href="#/acid">разделе ацидотерапии</a>.</p></section>`;
@@ -1604,9 +1494,6 @@ function specialistNoteExportSection(kind, id){
   return {h: 'Комментарий специалиста · не официальный текст бренда', text: String(n.text).trim() + `\n\nДата редакции: ${editDate(n.updatedAt)}\nИсточник официального материала: ${n.source || specialistSource(kind, id)}`};
 }
 
-function officialInciText(p){
-  return p.inci.map(s => `${s.title ? s.title + '\n' : ''}${s.items.map(i => i.t).join(', ')}`).join('\n\n');
-}
 function vProduct(code){
   const p = PROD[code]; if (!p) return vNotFound();
   const l = LINE[p.line], guest=accessRole()==='guest';
@@ -1628,85 +1515,26 @@ function vProduct(code){
     </div>`;
   }
   const acts = p.act.filter(a => GL[a]);
-  const complexes = SHOW_REFERENCE_TEXTS ? CXS().filter(c => c.used.includes(p.code)) : [];
-  const peel = peelProtocolBlock(p), pro = proBlock(p), note = specialistNoteHtml('product', p.code);
-  const nav = [['pc-brief','Кратко']];
-  if (peel) nav.push(['pc-peel','Пилинг']);
-  if (pro) nav.push(['pc-professional','Профессионалу']);
-  if (p.eff.length) nav.push(['pc-effects','Эффекты']);
-  if (acts.length) nav.push(['pc-actives','Компоненты']);
-  if (complexes.length) nav.push(['pc-complexes','Комплексы']);
-  nav.push(['pc-client','Клиент']);
-  if (p.usage) nav.push(['pc-usage','Применение']);
-  if (p.inci.length) nav.push(['pc-inci','INCI']);
-  if (note) nav.push(['pc-note','Комментарий']);
-  const navHtml = `<nav class="pc-nav" aria-label="Разделы карточки"><div class="pc-nav-track">${nav.map(([id,label],i) => `<button type="button" data-pc-target="${id}" class="${i ? '' : 'on'}" ${i ? '' : 'aria-current="location"'}>${esc(label)}</button>`).join('')}</div></nav>`;
-  const inci = p.inci.length ? p.inci.map(s => `<div class="inci-sec" data-inci-section>${s.title ? `<span class="st">${esc(s.title)}</span>` : ''}<div>${
-      s.items.map((i,j,arr) => `<span class="inci-item${j === arr.length - 1 ? ' last' : ''}" data-inci-item data-search="${esc(norm(i.t))}">${i.g && GL[i.g] ? (SHOW_REFERENCE_TEXTS ? `<a class="ing${GL[i.g].tech ? ' t' : ''}" href="#/g/${i.g}">${esc(i.t)}</a>` : `<span class="ing${GL[i.g].tech ? ' t' : ''}">${esc(i.t)}</span>`) : esc(i.t)}</span>`).join('')}</div></div>`).join('')
+  const inci = p.inci.length ? p.inci.map(s => `${s.title ? `<span class="st">${esc(s.title)}</span>` : ''}${
+      s.items.map(i => i.g && GL[i.g] ? (SHOW_REFERENCE_TEXTS ? `<a class="ing${GL[i.g].tech ? ' t' : ''}" href="#/g/${i.g}">${esc(i.t)}</a>` : `<span class="ing${GL[i.g].tech ? ' t' : ''}">${esc(i.t)}</span>`) : esc(i.t)).join(', ')}`).join('')
     : 'Набор: состав каждого компонента указан на его упаковке.';
-  const officialContent = `<section class="sect" id="pc-brief" tabindex="-1"><h3>Кратко</h3><p>${typo(p.desc)}</p></section>
-    ${peel}
-    ${pro}
-    <section class="sect" id="pc-effects" tabindex="-1"><h3>Основные эффекты</h3><ul class="eff">${p.eff.map(e => `<li>${esc(e)}</li>`).join('')}</ul></section>
-    ${acts.length ? `<section class="sect" id="pc-actives" tabindex="-1"><h3>Главные действующие компоненты</h3><div class="chips">${acts.map(a => SHOW_REFERENCE_TEXTS ? `<a class="chip" href="#/g/${a}">${esc(GL[a].ru)}</a>` : `<span class="chip ghost">${esc(GL[a].ru)}</span>`).join('')}</div></section>` : ''}
-    ${complexes.length ? `<section class="sect" id="pc-complexes" tabindex="-1"><h3>Фирменные комплексы</h3><div class="chips">${complexes.map(c => `<a class="chip" href="#/cx/${c.id}">${esc(c.name)}</a>`).join('')}</div></section>` : ''}
-    <section class="sect" id="pc-client" tabindex="-1"><h3>Идеальный клиент</h3><p>${esc(p.ideal)}</p><div class="skin">${p.skin.map(s => `<span>${esc(s)}</span>`).join('')}</div></section>
-    ${p.usage ? `<section class="sect" id="pc-usage" tabindex="-1"><details class="use"><summary>Применение</summary><p style="margin-top:8px">${typo(p.usage)}</p></details></section>` : ''}
-    <section class="sect" id="pc-inci" tabindex="-1" style="border-bottom:0"><h3>INCI</h3>
-      ${p.inci.length ? `<div class="inci-tools"><button class="inci-copy" type="button" data-inci-copy="${p.code}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="11" height="12"/><path d="M16 8V4H5v12h3"/></svg><span>Скопировать INCI</span></button><div class="inci-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="inciSearch" type="search" placeholder="Найти компонент в INCI" autocomplete="off" spellcheck="false" aria-label="Найти компонент в INCI" aria-describedby="inciStatus"><button class="inci-clear" type="button" data-inci-clear aria-label="Очистить поиск по INCI" hidden>×</button></div></div><p class="inci-status" id="inciStatus" aria-live="polite"></p>` : ''}
-      <div class="inci">${inci}</div>
-      ${p.inci.length && SHOW_REFERENCE_TEXTS ? '<p class="note">Нажмите на компонент, чтобы открыть его статью. Жирным выделены активные ингредиенты. Поиск находит только текстовые совпадения.</p>' : ''}</section>`;
+  const officialContent = `<section class="sect"><h3>Кратко</h3><p>${typo(p.desc)}</p></section>
+    ${peelProtocolBlock(p)}
+    ${proBlock(p)}
+    <section class="sect"><h3>Основные эффекты</h3><ul class="eff">${p.eff.map(e => `<li>${esc(e)}</li>`).join('')}</ul></section>
+    ${acts.length ? `<section class="sect"><h3>Главные действующие компоненты</h3><div class="chips">${acts.map(a => SHOW_REFERENCE_TEXTS ? `<a class="chip" href="#/g/${a}">${esc(GL[a].ru)}</a>` : `<span class="chip ghost">${esc(GL[a].ru)}</span>`).join('')}</div></section>` : ''}
+    ${SHOW_REFERENCE_TEXTS && CXS().filter(c => c.used.includes(p.code)).length ? `<section class="sect"><h3>Фирменные комплексы</h3><div class="chips">${CXS().filter(c => c.used.includes(p.code)).map(c => `<a class="chip" href="#/cx/${c.id}">${esc(c.name)}</a>`).join('')}</div></section>` : ''}
+    <section class="sect"><h3>Идеальный клиент</h3><p>${esc(p.ideal)}</p><div class="skin">${p.skin.map(s => `<span>${esc(s)}</span>`).join('')}</div></section>
+    ${p.usage ? `<section class="sect"><details class="use"><summary>Применение</summary><p style="margin-top:8px">${typo(p.usage)}</p></details></section>` : ''}
+    <section class="sect" style="border-bottom:0"><h3>INCI</h3><div class="inci">${inci}</div>
+      ${p.inci.length && SHOW_REFERENCE_TEXTS ? '<p class="note">Нажмите на любой компонент, чтобы открыть его статью. Жирным выделены активные ингредиенты.</p>' : ''}</section>`;
   return `<div class="wrap glassy" style="${cvar(l)}">${aura(l, true)}
     ${l.accent ? `<div class="dark">${head}</div>` : head}
-    ${navHtml}
     ${['T-PAGE0009','T-PAGE0010','T-PAGE0011','T-PAGE0012','T-PAGE0013','T-PAGE0016','T-PAGE0017','T-PAGE0018','T-PAGE0019'].includes(p.code) ? `<a class="tool" href="#/diag"><span class="ic">Ae</span><span><b>Подбор формулы бустеров</b><span>Диагностика клиента за 3 минуты: протокол на 5 сессий и домашний уход</span></span></a>` : ''}
     ${officialMaterialHtml(specialistSource('product', p.code), officialContent)}
-    <div id="pc-note" tabindex="-1">${note}</div>
+    ${specialistNoteHtml('product', p.code)}
   </div>`;
 }
-
-function filterProductInci(input){
-  const section = input.closest('#pc-inci'); if (!section) return;
-  const q = norm(input.value.trim()); let count = 0;
-  section.querySelectorAll('[data-inci-item]').forEach(item => {
-    const show = !q || item.dataset.search.includes(q);
-    item.hidden = !show; item.classList.remove('last'); if (show) count++;
-  });
-  section.querySelectorAll('[data-inci-section]').forEach(group => {
-    const visible = [...group.querySelectorAll('[data-inci-item]')].filter(item => !item.hidden);
-    group.hidden = !visible.length; if (visible.length) visible[visible.length - 1].classList.add('last');
-  });
-  const clear = section.querySelector('[data-inci-clear]'); if (clear) clear.hidden = !input.value;
-  const status = section.querySelector('#inciStatus'); if (!status) return;
-  status.textContent = !q ? '' : count ? `Найдено компонентов: ${count}` : 'Текстовых совпадений в INCI нет. Проверьте написание — поиск не оценивает свойства препарата.';
-}
-document.addEventListener('input', e => { if (e.target.id === 'inciSearch') filterProductInci(e.target); });
-document.addEventListener('keydown', e => {
-  if (e.target.id !== 'inciSearch' || e.key !== 'Escape' || !e.target.value) return;
-  e.preventDefault(); e.target.value = ''; filterProductInci(e.target);
-});
-document.addEventListener('click', async e => {
-  const zoom = e.target.closest('[data-photo-zoom]');
-  if (zoom){ openProductPhoto(zoom.dataset.photoZoom); return; }
-  const jump = e.target.closest('[data-pc-target]');
-  if (jump){
-    const target = document.getElementById(jump.dataset.pcTarget); if (!target) return;
-    const nav = jump.closest('.pc-nav');
-    nav.querySelectorAll('[data-pc-target]').forEach(b => { const on = b === jump; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'location'); else b.removeAttribute('aria-current'); });
-    target.focus({preventScroll:true}); target.scrollIntoView({behavior:RM.matches ? 'auto' : 'smooth', block:'start'});
-    if (target.id === 'pc-usage'){ const details = target.querySelector('details'); if (details) details.open = true; }
-    return;
-  }
-  const clear = e.target.closest('[data-inci-clear]');
-  if (clear){ const input = clear.closest('.inci-search').querySelector('input'); input.value = ''; filterProductInci(input); input.focus(); return; }
-  const copy = e.target.closest('[data-inci-copy]'); if (!copy) return;
-  const p = PROD[copy.dataset.inciCopy]; if (!p || !p.inci.length) return;
-  copy.disabled = true; const ok = await copyText(officialInciText(p)); copy.disabled = false;
-  const label = copy.querySelector('span'); clearTimeout(copy._resetTimer);
-  copy.classList.toggle('done', ok); label.textContent = ok ? 'INCI скопирован' : 'Не получилось скопировать';
-  const status = document.getElementById('inciStatus'); if (status) status.textContent = ok ? 'Скопирован точный текст INCI из карточки.' : 'Не получилось скопировать. Попробуйте ещё раз.';
-  copy._resetTimer = setTimeout(() => { if (copy.isConnected){ copy.classList.remove('done'); label.textContent = 'Скопировать INCI'; } }, 2400);
-});
 
 let glState = {cat: 'все', q: '', kind: 'act'};
 const CXS = () => DATA.complexes || [];
@@ -2993,7 +2821,6 @@ function render(h, back){
   if (a === 'glossary' && glState.kind !== 'cx'){ renderGlist(); bindGlossary(); }
   if (a === 'search'){ bindSearch(); renderSearch(); }
   if (a === 'compare') bindCompare();
-  if (a === 'p' && b) bindProductPhotos();
   updateCompareDock();
   if (a === 'proto' && b) bindProto();
   if (a === 'test') bindTest();
@@ -3015,7 +2842,6 @@ function route(){
   if ((accessRole()==='guest' && ACCESS_PROTECTED.has(routeA)) || (routeA==='generator' && !canGenerateCodes())){ location.replace('#/access'); return; }
   if (menuOpen()) toggleMenu(false);
   closeSheet();
-  closeProductPhoto(false);
   const prev = curHash;
   if (prev) scrollMem[prev] = window.scrollY;
   const back = stack.length > 1 && stack[stack.length - 2] === h;
@@ -3072,7 +2898,6 @@ window.addEventListener('hashchange', route);
 const APP = PLUG('App');
 if (APP){ try { APP.addListener('backButton', () => {
   if (menuOpen()) return toggleMenu(false);
-  if (closeProductPhoto()) return;
   if (closeSheet()) return;
   if (document.querySelector('.award')) return closeAward();
   if (splashUp) return finishSplash();
