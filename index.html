@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.05.2">
+<meta name="app-version" content="2026.12.05.3">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.05.2';
+  var BUNDLED = '2026.12.05.3';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -887,6 +887,54 @@ input,select,textarea{font-size:16px}
 @media(max-width:760px){.peel-metrics{grid-template-columns:1fr 1fr}.peel-metrics>div:nth-child(2){border-right:0}.peel-metrics>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}.peel-metrics>div:nth-child(3){padding-left:0}.peel-proto-head{display:block}.peel-proto-head>a{display:inline-block;margin-top:8px;min-height:44px}.acid-steps{grid-template-columns:1fr 1fr}.acid-grid{grid-template-columns:1fr}.acid-picker{padding:18px}}
 @media(max-width:420px){.peel-proto{padding:16px}.peel-proto-copy{grid-template-columns:1fr;gap:5px}.peel-proto-copy h4{margin-top:12px}.acid-steps{grid-template-columns:1fr}.acid-card{padding:17px}.acid-card-metrics{grid-template-columns:1fr}.acid-choices{display:grid;grid-template-columns:1fr}.acid-choices button{text-align:left}}
 
+/* ── рабочая главная: ежедневные действия, продолжение и недавнее */
+.dash-head{position:relative;padding:28px 0 24px;border-bottom:1px solid var(--ink)}
+.dash-kicker{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:12px}
+.dash-head h1{margin:0 0 10px;font-size:clamp(30px,8vw,40px)}
+.dash-head .lead{font-size:16px;margin:0;max-width:48ch}
+.dash-role{display:inline-flex;align-items:center;min-height:30px;margin-top:18px;padding:4px 9px;border:1px solid var(--rule);font-size:12px;color:var(--mute)}
+.dash-catalog{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;font-size:14px;font-weight:600}
+.dash-catalog span:last-child{color:var(--mute);font-weight:400;text-align:right}
+.dash-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.dash-action{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;min-height:176px;padding:20px 20px 18px;border:0;border-right:1px solid var(--rule);background:transparent;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer;transition:background-color .18s ease}
+.dash-action:last-child{border-right:0}
+.dash-action:hover{background:var(--soft)}
+.dash-action:active{background:var(--soft);transform:translateY(1px)}
+.dash-action svg{width:23px;height:23px;flex:none}
+.dash-action b{display:block;font-size:17px;line-height:1.22;font-weight:600;overflow-wrap:anywhere}
+.dash-action span{display:block;font-size:13px;line-height:1.45;color:var(--mute)}
+.dash-action.primary{background:var(--ink);color:var(--paper)}
+.dash-action.primary span{color:color-mix(in srgb,var(--paper) 72%,transparent)}
+.dash-action.primary:hover{background:color-mix(in srgb,var(--ink) 88%,var(--paper))}
+.dash-section{margin-top:34px}
+.dash-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:10px}
+.dash-section-head h2{margin:0;font-size:20px}
+.dash-section-head>a{font-size:13px;white-space:nowrap;text-underline-offset:3px}
+.dash-resume{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:20px;padding:22px;background:var(--soft)}
+.dash-resume .dash-overline{display:block;font-size:11px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.dash-resume b{display:block;font-size:19px;line-height:1.25;overflow-wrap:anywhere}
+.dash-resume p{margin:7px 0 0;font-size:13px;color:var(--mute)}
+.dash-resume .btn{margin:0;white-space:nowrap}
+.dash-recent{list-style:none;padding:0;margin:0}
+.dash-recent li{border-bottom:1px solid var(--rule)}
+.dash-recent a{display:grid;grid-template-columns:92px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:76px;padding:13px 0;text-decoration:none}
+.dash-recent a:hover .dash-recent-title{text-decoration:underline;text-underline-offset:3px}
+.dash-recent-kind{font-size:11px;line-height:1.35;color:var(--mute);text-transform:uppercase;letter-spacing:.045em}
+.dash-recent-title{display:block;font-size:15px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.dash-recent-sub{display:block;font-size:12px;line-height:1.4;color:var(--mute);margin-top:4px;overflow-wrap:anywhere}
+.dash-recent-date{font-size:11px;color:var(--faint);white-space:nowrap}
+.dash-empty{padding:24px 0;color:var(--mute);font-size:14px;line-height:1.55}
+.dash-empty a{color:var(--ink);font-weight:600}
+.dash-learning{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:20px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.dash-learning b{display:block;font-size:17px;line-height:1.3}
+.dash-learning span{display:block;margin-top:5px;color:var(--mute);font-size:13px;line-height:1.45}
+.dash-learning i{font-style:normal;font-size:22px}
+.dash-curator{display:inline-flex;align-items:center;min-height:44px;margin-top:8px;font-size:13px;text-underline-offset:3px}
+.dash-action:focus-visible,.dash-catalog:focus-visible,.dash-recent a:focus-visible,.dash-learning:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+@media(max-width:700px){.dash-actions{grid-template-columns:1fr}.dash-action{min-height:0;display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:14px;padding:17px 8px;border-right:0;border-bottom:1px solid var(--rule)}.dash-action:last-child{border-bottom:0}.dash-action svg{grid-row:1/3;margin-top:2px}.dash-action b{font-size:16px}.dash-action span{grid-column:2}.dash-recent a{grid-template-columns:74px minmax(0,1fr);gap:12px}.dash-recent-date{display:none}}
+@media(max-width:420px){.dash-head{padding-top:22px}.dash-resume{grid-template-columns:1fr;padding:18px 16px;gap:16px}.dash-resume .btn{width:100%;justify-content:center}.dash-section-head h2{font-size:19px}.dash-section-head>a{font-size:12px}.dash-catalog{align-items:flex-start;flex-direction:column;gap:3px;padding:14px 0}.dash-catalog span:last-child{text-align:left}}
+@media(prefers-reduced-motion:reduce){.dash-action{transition:none}}
+
 </style>
 </head>
 <body>
@@ -916,8 +964,8 @@ try { var _d = new Date(), _k = _d.getFullYear() + '-' + (_d.getMonth() + 1) + '
 <main id="view" tabindex="-1"></main>
 
 <nav class="tabs" aria-label="Разделы"><div class="wrap">
-  <a href="#/" data-t="lines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg>Линии</a>
-  <a href="#/glossary" data-t="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/></svg>Глоссарий</a>
+  <a href="#/" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11.5L12 4l9 7.5"/><path d="M5.5 10v10h13V10M9.5 20v-6h5v6"/></svg>Главная</a>
+  <a href="#/lines" data-t="lines"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7.5" height="7.5"/><rect x="13.5" y="3" width="7.5" height="7.5"/><rect x="3" y="13.5" width="7.5" height="7.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5"/></svg>Линии</a>
   <a href="#/search" data-t="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>Поиск</a>
   <a href="#/proto" data-t="proto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 8.5V13l3 2M9.5 2.5h5"/></svg>Протоколы</a>
   <a href="#/academy" data-t="academy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="16"/><path d="M8 14.5V8.5l4 3.5 4-3.5v6"/><path d="M8 19l-1.5 3M16 19l1.5 3"/></svg>Академия</a>
@@ -975,7 +1023,7 @@ function canShareProtocol(pr){
 function accessApply(){
   const guest=accessRole()==='guest', tabs=document.querySelector('.tabs .wrap'), nav=document.querySelector('.tabs');
   document.body.dataset.role=accessRole();
-  document.querySelectorAll('.tabs a[data-t="glossary"],.tabs a[data-t="search"],.tabs a[data-t="proto"],.tabs a[data-t="academy"]').forEach(a => { a.hidden=guest; });
+  document.querySelectorAll('.tabs a[data-t="home"],.tabs a[data-t="lines"],.tabs a[data-t="search"],.tabs a[data-t="proto"],.tabs a[data-t="academy"]').forEach(a => { a.hidden=guest; });
   if (nav) nav.hidden=guest;
   if (tabs) tabs.style.setProperty('--tab-count',guest ? '1' : '5');
 }
@@ -1052,7 +1100,10 @@ document.addEventListener('click',async e=>{
   if(a==='logout'){ lsSet('access.role',null); lsSet('access.at',null); genCode=''; accessApply(); location.hash='#/'; setTimeout(() => toast('<span>Роль сброшена. Каталог остаётся доступен для просмотра.</span><button type="button" class="x" aria-label="Закрыть">✕</button>',2500),250); }
 });
 
-/* ── views */
+/* ── views
+   Длинные справочные и маркетинговые тексты скрыты только в интерфейсе.
+   Данные и реализация сохранены: для возврата достаточно включить флаг. */
+const SHOW_REFERENCE_TEXTS = false;
 function tile(l, big, i){
   const n = byLine(l.id).length;
   const k = i || DATA.lines.indexOf(l);
@@ -1082,7 +1133,7 @@ function photoFrame(p, l){
 }
 /* «Для профессионала»: как работает формула, кому подходит, фраза для клиента с копированием */
 function proBlock(p){
-  if (!p.how && !p.who && !p.say) return '';
+  if (!SHOW_REFERENCE_TEXTS || (!p.how && !p.who && !p.say)) return '';
   return `<details class="pro sect"><summary><span>Для профессионала</span><small>как работает формула · кому подходит · что сказать клиенту</small></summary>
     ${p.how ? `<h4>Как работает формула</h4><p>${esc(p.how)}</p>` : ''}
     ${p.who ? `<h4>Кому подходит лучше всего</h4><p>${esc(p.who)}</p>` : ''}
@@ -1097,13 +1148,13 @@ async function copyText(t){
 document.addEventListener('click', async e => { const b = e.target.closest('[data-copy]'); if (!b) return;
   const ok = await copyText(b.dataset.copy); toast(`${ok ? CHECK : ''}<span>${ok ? 'Фраза скопирована — вставьте её в сообщение клиенту' : 'Не получилось скопировать'}</span><button type="button" class="x" aria-label="Закрыть">✕</button>`, 2500); });
 let homeIntro = true;
-function vHome(){
+function vCatalog(){
   const letters = {}, guest=accessRole()==='guest';
   linesAZ.forEach(l => { const L = l.name[0].toUpperCase(); (letters[L] ||= []).push(l); });
   const total = DATA.products.length;
   return `<div class="wrap">
     <h1>Справочник препаратов</h1>
-    <p class="lead">${guest ? `Краткий каталог: ${total} препаратов в ${DATA.lines.length} линиях, без подробных материалов и INCI.` : `${total} препаратов в ${DATA.lines.length} линиях. Для каждого — эффекты, ключевые компоненты, идеальный клиент и INCI со ссылками на глоссарий.`}</p>
+    <p class="lead">${guest ? `Краткий каталог: ${total} препаратов в ${DATA.lines.length} линиях, без подробных материалов и INCI.` : `${total} препаратов в ${DATA.lines.length} линиях. Эффекты, компоненты, применение и INCI — в карточках.`}</p>
     ${guest ? '<div class="access-note"><span>Без кода — только краткий каталог. Полный справочник, глоссарий и протоколы открываются по коду.</span><a href="#/access">Ввести код</a></div>' : ''}
     <div class="table${homeIntro ? ' intro' : ''}">${linesAZ.map((l, i) => tile(l, false, i)).join('')}</div>
     <div class="legend"><i>12</i> число в углу — количество препаратов в линии</div>
@@ -1145,8 +1196,8 @@ function vLine(id){
   const ps = byLine(id), home = ps.filter(p => p.kind === 'home'), prof = ps.filter(p => p.kind !== 'home');
   let s = segState[id] || (prof.length ? 'prof' : 'home');
   const heroInner = `<div class="hero">${tile(l, true)}<div><h1>${esc(l.name)}</h1><div class="ru">${esc(l.ru)}</div></div></div>
-      <p class="lead" style="margin-top:18px">${esc(l.intro)}</p>
-      ${guest ? '' : `<h3>Для кого</h3><ul class="who">${l.who.map(w => `<li>${esc(w)}</li>`).join('')}</ul>
+      ${SHOW_REFERENCE_TEXTS ? `<p class="lead" style="margin-top:18px">${esc(l.intro)}</p>` : ''}
+      ${guest ? '' : `${SHOW_REFERENCE_TEXTS ? `<h3>Для кого</h3><ul class="who">${l.who.map(w => `<li>${esc(w)}</li>`).join('')}</ul>` : ''}
       ${id === 'age-element' ? `<a class="tool" href="#/diag"><span class="ic">Ae</span><span><b>Подбор формулы бустеров</b><span>Диагностика клиента за 3 минуты: протокол на 5 сессий и домашний уход</span></span></a>` : ''}
       ${id === 'mesoprof' ? `<a class="tool" href="#/xprof"><span class="ic">Xp</span><span><b>Генератор коктейлей x.prof</b><span>Диагностика по зоне и задаче: официальная формула, методика, курс и ограничения</span></span></a>` : ''}
       ${id === 'mesopeel' ? `<a class="tool" href="#/acid"><span class="ic">Pe</span><span><b>Ацидотерапия · протоколы и подбор</b><span>Professional и Medical MD: показания, подготовка, слои, экспозиция, нейтрализация и реабилитация</span></span></a>` : ''}
@@ -1289,7 +1340,7 @@ function vProduct(code){
   }
   const acts = p.act.filter(a => GL[a]);
   const inci = p.inci.length ? p.inci.map(s => `${s.title ? `<span class="st">${esc(s.title)}</span>` : ''}${
-      s.items.map(i => i.g && GL[i.g] ? `<a class="ing${GL[i.g].tech ? ' t' : ''}" href="#/g/${i.g}">${esc(i.t)}</a>` : esc(i.t)).join(', ')}`).join('')
+      s.items.map(i => i.g && GL[i.g] ? (SHOW_REFERENCE_TEXTS ? `<a class="ing${GL[i.g].tech ? ' t' : ''}" href="#/g/${i.g}">${esc(i.t)}</a>` : `<span class="ing${GL[i.g].tech ? ' t' : ''}">${esc(i.t)}</span>`) : esc(i.t)).join(', ')}`).join('')
     : 'Набор: состав каждого компонента указан на его упаковке.';
   return `<div class="wrap glassy" style="${cvar(l)}">${aura(l, true)}
     ${l.accent ? `<div class="dark">${head}</div>` : head}
@@ -1298,12 +1349,12 @@ function vProduct(code){
     ${peelProtocolBlock(p)}
     ${proBlock(p)}
     <section class="sect"><h3>Основные эффекты</h3><ul class="eff">${p.eff.map(e => `<li>${esc(e)}</li>`).join('')}</ul></section>
-    ${acts.length ? `<section class="sect"><h3>Главные действующие компоненты</h3><div class="chips">${acts.map(a => `<a class="chip" href="#/g/${a}">${esc(GL[a].ru)}</a>`).join('')}</div></section>` : ''}
-    ${CXS().filter(c => c.used.includes(p.code)).length ? `<section class="sect"><h3>Фирменные комплексы</h3><div class="chips">${CXS().filter(c => c.used.includes(p.code)).map(c => `<a class="chip" href="#/cx/${c.id}">${esc(c.name)}</a>`).join('')}</div></section>` : ''}
+    ${acts.length ? `<section class="sect"><h3>Главные действующие компоненты</h3><div class="chips">${acts.map(a => SHOW_REFERENCE_TEXTS ? `<a class="chip" href="#/g/${a}">${esc(GL[a].ru)}</a>` : `<span class="chip ghost">${esc(GL[a].ru)}</span>`).join('')}</div></section>` : ''}
+    ${SHOW_REFERENCE_TEXTS && CXS().filter(c => c.used.includes(p.code)).length ? `<section class="sect"><h3>Фирменные комплексы</h3><div class="chips">${CXS().filter(c => c.used.includes(p.code)).map(c => `<a class="chip" href="#/cx/${c.id}">${esc(c.name)}</a>`).join('')}</div></section>` : ''}
     <section class="sect"><h3>Идеальный клиент</h3><p>${esc(p.ideal)}</p><div class="skin">${p.skin.map(s => `<span>${esc(s)}</span>`).join('')}</div></section>
     ${p.usage ? `<section class="sect"><details class="use"><summary>Применение</summary><p style="margin-top:8px">${typo(p.usage)}</p></details></section>` : ''}
     <section class="sect" style="border-bottom:0"><h3>INCI</h3><div class="inci">${inci}</div>
-      ${p.inci.length ? '<p class="note">Нажмите на любой компонент, чтобы открыть его статью. Жирным выделены активные ингредиенты.</p>' : ''}</section>
+      ${p.inci.length && SHOW_REFERENCE_TEXTS ? '<p class="note">Нажмите на любой компонент, чтобы открыть его статью. Жирным выделены активные ингредиенты.</p>' : ''}</section>
   </div>`;
 }
 
@@ -2190,14 +2241,101 @@ document.addEventListener('keydown',e=>{
 });
 
 
+/* ── Главная как экран ежедневной работы */
+const DASH_RECENT = 'recent.view.v1';
+function dashRecentAll(){
+  try { const a=JSON.parse(lsGet(DASH_RECENT)||'[]'); return Array.isArray(a) ? a.filter(x=>x&&x.kind&&x.id&&x.at) : []; }
+  catch(e){ return []; }
+}
+function dashRecentInfo(row){
+  const kind=row.kind, id=row.id;
+  if(kind==='p'){
+    const p=PROD[id]; if(!p) return null;
+    return {href:'#/p/'+id,kind:'Препарат',title:p.ru,sub:LINE[p.line].name+' · '+p.en,at:row.at};
+  }
+  if(kind==='proto'){
+    const pr=protoGet(id); if(!pr) return null;
+    const home=(pr.home||[]).length;
+    const sub=pr.recommendation
+      ? home+' '+plural(home,'средство','средства','средств')+' · рекомендация клиенту'
+      : pr.steps.length+' '+plural(pr.steps.length,'шаг','шага','шагов')+' · '+protoTotalShort(pr);
+    return {href:'#/proto/'+id,kind:pr.recommendation?'Рекомендация':'Мой протокол',title:pr.name||'Без названия',sub,at:row.at};
+  }
+  if(kind==='rp'){
+    const pr=rpById(id); if(!pr) return null;
+    return {href:'#/rp/'+id,kind:'Готовый протокол',title:pr.title,sub:pr.no+' · '+fmtOfficialTotal(rpTotal(pr)),at:row.at};
+  }
+  const tools={
+    acid:['Ацидотерапия','mesopeel · протоколы и подбор'],
+    diag:['Диагностика age element','Подбор формулы бустеров'],
+    xprof:['Генератор x.prof','Подбор коктейля по задаче'],
+    axion:['Axion','Микронидлинг · параметры и протокол']
+  };
+  if(!tools[kind]) return null;
+  return {href:'#/'+kind,kind:'Инструмент',title:tools[kind][0],sub:tools[kind][1],at:row.at};
+}
+function dashRecentTrack(kind,id){
+  if(accessRole()==='guest') return;
+  if(!['p','proto','rp','acid','diag','xprof','axion'].includes(kind)) return;
+  if(['p','proto','rp'].includes(kind)&&!id) return;
+  const row={kind,id:id||kind,at:Date.now()}; if(!dashRecentInfo(row)) return;
+  const a=dashRecentAll().filter(x=>!(x.kind===row.kind&&x.id===row.id));
+  a.unshift(row); lsSet(DASH_RECENT,JSON.stringify(a.slice(0,12)));
+}
+function dashDate(at){
+  const d=new Date(at), now=new Date(), same=d.toDateString()===now.toDateString();
+  return same ? d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}) : d.toLocaleDateString('ru-RU',{day:'2-digit',month:'2-digit'});
+}
+function dashCurrentProtocol(){
+  const cur=protoGet(lsGet('proto.cur')); if(cur) return cur;
+  return [...protoAll()].sort((a,b)=>(b.updated||0)-(a.updated||0))[0]||null;
+}
+function dashLearning(){
+  if(TEST&&!TEST.done&&TEST.qs&&TEST.qs.length) return {href:'#/test/'+TEST.t.id,title:TEST.t.name,sub:'Остановились на вопросе '+(TEST.i+1)+' из '+TEST.qs.length,action:'Продолжить'};
+  const st=acStore(), last=Object.entries(st).sort((a,b)=>(b[1].date||0)-(a[1].date||0))[0];
+  if(last){ const t=testById(last[0]); if(t) return {href:'#/test/'+t.id,title:t.name,sub:'Лучший результат '+last[1].best+'% · вопросы соберутся заново',action:'Пройти ещё раз'}; }
+  const t=testById('me-home')||TESTS()[0];
+  return {href:'#/test/'+t.id,title:t.name,sub:t.n+' вопросов · результат сохранится на этом устройстве',action:'Начать'};
+}
+function vDashboard(){
+  if(accessRole()==='guest') return vCatalog();
+  const role=ACCESS_ROLES[accessRole()], pr=dashCurrentProtocol(), learn=dashLearning();
+  const recent=dashRecentAll().map(dashRecentInfo).filter(Boolean).slice(0,5);
+  const homeCount=pr?(pr.home||[]).length:0;
+  return `<div class="wrap dashboard">
+    <header class="dash-head"><span class="dash-kicker">Ежедневная работа · mesoestetic</span><h1>Рабочий стол</h1><p class="lead">Подбор препаратов, протоколы и рекомендации — в одном месте.</p><span class="dash-role">${esc(role.name)}</span>${canGenerateCodes()?'<br><a class="dash-curator" href="#/generator">Генератор кодов доступа →</a>':''}</header>
+    <a class="dash-catalog" href="#/lines"><span>Весь каталог препаратов</span><span>${DATA.products.length} препаратов · ${DATA.lines.length} линий →</span></a>
+    <div class="dash-actions" aria-label="Быстрые действия">
+      <a class="dash-action primary" href="#/search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><b>Подобрать по задаче</b><span>Тип кожи, запрос, эффект и применение</span></a>
+      <button class="dash-action" type="button" data-dash-new="protocol">${IC.plus}<b>Новый протокол</b><span>Собрать процедуру и указать время</span></button>
+      <button class="dash-action" type="button" data-dash-new="recommendation">${IC.share}<b>Создать рекомендацию</b><span>Домашний уход и материал для клиента</span></button>
+    </div>
+    <section class="dash-section"><div class="dash-section-head"><h2>Продолжить протокол</h2><a href="#/proto">Все протоколы</a></div>
+      ${pr?`<div class="dash-resume"><div><span class="dash-overline">${pr.recommendation?'Рекомендация клиенту':'Последнее сохранение на этом устройстве'}</span><b>${esc(pr.name||'Без названия')}</b><p>${pr.recommendation?homeCount+' '+plural(homeCount,'средство','средства','средств'):pr.steps.length+' '+plural(pr.steps.length,'шаг','шага','шагов')+' · '+protoTotalShort(pr)}${pr.updated?' · '+new Date(pr.updated).toLocaleDateString('ru-RU'):''}</p></div><a class="btn pri" href="#/proto/${pr.id}">Продолжить</a></div>`:`<div class="dash-resume"><div><b>Создайте первый протокол</b><p>Или откройте официальную схему и скопируйте её в свои протоколы.</p></div><button class="btn pri" type="button" data-dash-new="protocol">Создать</button></div>`}
+    </section>
+    <section class="dash-section"><div class="dash-section-head"><h2>Недавно открытые</h2><a href="#/lines">Каталог</a></div>
+      ${recent.length?`<ul class="dash-recent">${recent.map(r=>`<li><a href="${r.href}"><span class="dash-recent-kind">${esc(r.kind)}</span><span><span class="dash-recent-title">${esc(r.title)}</span><span class="dash-recent-sub">${esc(r.sub)}</span></span><span class="dash-recent-date">${dashDate(r.at)}</span></a></li>`).join('')}</ul>`:'<p class="dash-empty">Здесь появятся открытые препараты, протоколы и инструменты. Начните с <a href="#/lines">каталога</a> или <a href="#/search">подбора по задаче</a>.</p>'}
+    </section>
+    <section class="dash-section"><div class="dash-section-head"><h2>Продолжить обучение</h2><a href="#/academy">Академия</a></div><a class="dash-learning" href="${learn.href}"><span><b>${esc(learn.title)}</b><span>${esc(learn.sub)}</span></span><i aria-hidden="true">→</i></a></section>
+  </div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-dash-new]'); if(!b||!canUseProtocols()) return;
+  const recommendation=b.dataset.dashNew==='recommendation'; b.disabled=true;
+  const pr={id:uid(),name:recommendation?'Домашняя рекомендация':'',steps:[],home:[],homeOrigin:{},recommendation};
+  protoPut(pr); location.hash='#/proto/'+pr.id;
+  if(recommendation) setTimeout(()=>{ const input=$('#hadd'); if(input){ input.scrollIntoView({block:'center',behavior:RM.matches?'auto':'smooth'}); input.focus({preventScroll:true}); } },500);
+});
+
 /* ── router: плавные переходы между разделами; плитка линии «перетекает» в шапку раздела и обратно */
 const scrollMem = {}, stack = [];
 let curHash = null;
 const parse = h => h.replace(/^#/, '').split('/');
 function render(h, back){
   const [, a, b] = parse(h);
-  let html, title = '', tab = 'lines';
-  if (!a){ html = vHome(); }
+  let html, title = '', tab = !a ? 'home' : 'lines';
+  if (!a){ html = vDashboard(); }
+  else if (a === 'lines'){ html = vCatalog(); title = 'Линии'; tab = 'lines'; }
   else if (a === 'line'){ html = vLine(b); title = LINE[b]?.name || ''; }
   else if (a === 'p'){ html = vProduct(b); title = PROD[b] ? LINE[PROD[b].line].name : ''; }
   else if (a === 'glossary'){ html = vGlossary(); title = 'Глоссарий'; tab = 'glossary'; }
@@ -2218,12 +2356,13 @@ function render(h, back){
   else if (a === 'cx'){ html = vComplex(b); title = 'Комплексы'; tab = 'glossary'; }
   else html = vNotFound();
   $('#view').innerHTML = html;
+  dashRecentTrack(a,b);
   $('#ttl').textContent = title;
   $('#logo').style.display = a ? 'none' : '';
   $('#back').hidden = !a && stack.length < 2;
   document.querySelectorAll('.tabs a').forEach(x => x.classList.toggle('on', x.dataset.t === tab));
   window.scrollTo(0, back ? (scrollMem[h] || 0) : 0);
-  if (!a) homeIntro = false;
+  if (!a || a === 'lines') homeIntro = false;
   if (a === 'glossary' && glState.kind !== 'cx'){ renderGlist(); bindGlossary(); }
   if (a === 'search'){ bindSearch(); renderSearch(); }
   if (a === 'proto' && b) bindProto();
@@ -2241,6 +2380,7 @@ function route(){
   if (!h.startsWith('#/diag')){ clearTimeout(dgAdv); dgAdv = 0; dgPaintSeq++; dgBusy = false; }
   if (h === '#journey'){ const j = $('#journey'); if (j) j.scrollIntoView(); else location.hash = '#/line/cosmelan'; return; }
   const [, routeA] = parse(h);
+  if (!SHOW_REFERENCE_TEXTS && ['glossary','g','cx'].includes(routeA)){ location.replace('#/'); return; }
   if ((accessRole()==='guest' && ACCESS_PROTECTED.has(routeA)) || (routeA==='generator' && !canGenerateCodes())){ location.replace('#/access'); return; }
   if (menuOpen()) toggleMenu(false);
   closeSheet();
@@ -2250,7 +2390,7 @@ function route(){
   if (back) stack.pop(); else if (stack[stack.length - 1] !== h) stack.push(h);
   curHash = h;
   const [, a, b] = parse(h), [, pa, pb] = prev ? parse(prev) : [];
-  const morph = (!pa && a === 'line' && LINE[b]) ? b : (pa === 'line' && !a) ? pb : null;  // главная ⇄ раздел линии
+  const morph = ((!pa || pa === 'lines') && a === 'line' && LINE[b]) ? b : (pa === 'line' && (!a || a === 'lines')) ? pb : null;  // каталог ⇄ раздел линии
   if (!prev || RM.matches){ render(h, back); return; }
   if (!document.startViewTransition){
     render(h, back); const v = $('#view'); v.classList.remove('fade'); void v.offsetWidth; v.classList.add('fade'); return;
@@ -2279,7 +2419,9 @@ document.addEventListener('click', e => { const j = e.target.closest('[data-jump
 function parentOf(h){
   const [, a, b] = parse(h || '#/');
   if (!a) return null;
-  if (a === 'p') return PROD[b] ? '#/line/' + PROD[b].line : '#/';
+  if (a === 'lines') return '#/';
+  if (a === 'line') return '#/lines';
+  if (a === 'p') return PROD[b] ? '#/line/' + PROD[b].line : '#/lines';
   if (a === 'g' || a === 'cx') return '#/glossary';
   if (a === 'diag') return '#/line/age-element';
   if (a === 'xprof' || a === 'axion') return '#/line/mesoprof';
@@ -2991,15 +3133,15 @@ function vProto(id){
   return `<div class="wrap" id="proto" data-id="${pr.id}">
     <input class="pname" id="pname" value="${esc(pr.name)}" placeholder="Название протокола" aria-label="Название протокола" autocomplete="off">
     <p class="psaved" id="psaved" aria-live="polite">${CHECK}<span>Всё сохраняется автоматически на этом устройстве</span></p>
-    <div class="ptotal"><span>Сумма указанного времени<br><span id="pcount">${pr.steps.length} ${plural(pr.steps.length, 'шаг', 'шага', 'шагов')}</span></span><b id="ptotal">${protoTotalShort(pr)}</b></div>
-    <p class="rnote" id="ptotalnote">${total.unknown ? `У ${total.unknown} ${plural(total.unknown, 'шага', 'шагов', 'шагов')} время не указано — введите его вручную. Сумма не является полной длительностью протокола.` : 'Сумма только введённых вручную значений; шаги без длительности не учитываются.'}</p>
-    ${warnHtml(protoWarnings(pr))}
+    ${pr.recommendation ? '' : `<div class="ptotal"><span>Сумма указанного времени<br><span id="pcount">${pr.steps.length} ${plural(pr.steps.length, 'шаг', 'шага', 'шагов')}</span></span><b id="ptotal">${protoTotalShort(pr)}</b></div>
+    <p class="rnote" id="ptotalnote">${total.unknown ? `У ${total.unknown} ${plural(total.unknown, 'шага', 'шагов', 'шагов')} время не указано — введите его вручную. Сумма не является полной длительностью протокола.` : 'Сумма только введённых вручную значений; шаги без длительности не учитываются.'}</p>`}
+    ${pr.recommendation ? '<p class="rnote">Рекомендация содержит только домашний уход. Добавьте средства ниже, проверьте их и отправьте клиенту.</p>' : `${warnHtml(protoWarnings(pr))}
     <ol class="steps" id="psteps">${pr.steps.map((st, i) => stepHtml(st, i, pr.steps.length)).join('')}</ol>
     ${pr.steps.length ? '' : '<p class="empty" style="margin-top:10px">Добавьте первый шаг: найдите препарат ниже или впишите свой шаг (очищение, массаж, маска).</p>'}
     <div class="padd"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
-      <input id="padd" type="search" placeholder="Добавить шаг: препарат, артикул или свой шаг" autocomplete="off" aria-label="Добавить шаг"></label><div class="res" id="pres"></div></div>
+      <input id="padd" type="search" placeholder="Добавить шаг: препарат, артикул или свой шаг" autocomplete="off" aria-label="Добавить шаг"></label><div class="res" id="pres"></div></div>`}
     ${homeSection(pr)}
-    <div class="rowbtns">${canShareProtocol(pr) ? '<button class="btn" type="button" data-pa="share">Поделиться</button>' : ''}<button class="btn" type="button" data-pa="dup">Копия</button><button class="btn" type="button" data-pa="del">Удалить</button></div>
+    <div class="rowbtns">${canShareProtocol(pr) && !pr.recommendation ? '<button class="btn" type="button" data-pa="share">Поделиться</button>' : ''}<button class="btn" type="button" data-pa="dup">Копия</button><button class="btn" type="button" data-pa="del">Удалить</button></div>
     <div class="pdone"><button class="btn pri" type="button" data-pa="done">${CHECK}Готово — сохранить и выйти</button></div>
   </div>`;
 }
@@ -3016,8 +3158,8 @@ function homeSourceText(origin){
 }
 function homeSection(pr){
   const home = (pr.home || []).map(c => PROD[c]).filter(Boolean);
-  return `<h2 class="phh">Домашний уход после процедуры</h2>
-    <p class="rnote">Только официальная схема скопированного протокола или средства, добавленные специалистом вручную. Автоматического подбора по линии и популярности больше нет.</p>
+  return `<h2 class="phh">${pr.recommendation?'Домашний уход для клиента':'Домашний уход после процедуры'}</h2>
+    <p class="rnote">${pr.recommendation?'Добавляйте средства только вручную. Автоматического подбора нет; применение указано в карточке каждого препарата.':'Только официальная схема скопированного протокола или средства, добавленные специалистом вручную. Автоматического подбора по линии и популярности больше нет.'}</p>
     ${home.length ? `<ul class="hlist">${home.map(p => `<li style="${cvar(LINE[p.line])}"><a href="#/p/${p.code}"><b>${esc(p.ru)}</b><small>${esc(p.en)} · ${esc(LINE[p.line].name)}</small><small class="hsource">${esc(homeSourceText(homeOriginFor(pr, p.code)))}</small></a><button type="button" data-ph="rm" data-code="${p.code}" aria-label="Убрать">✕</button></li>`).join('')}</ul>` : ''}
     <div class="padd"><label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
       <input id="hadd" type="search" placeholder="Добавить средство вручную" autocomplete="off" aria-label="Добавить средство домашнего ухода вручную"></label><div class="res" id="hres"></div></div>
@@ -3046,15 +3188,15 @@ function bindProto(){
     if (t.dataset.pa === 'min'){ const value = parseFloat(String(t.value).replace(',', '.')); st.min = Number.isFinite(value) && value > 0 ? Math.max(0, value) : null; li.querySelector('.u').textContent = hasStepMin(st) ? 'мин экспозиции' : 'Время не указано'; protoPut(pr); protoRefresh(pr); }
     if (t.dataset.pa === 'note'){ st.note = t.value; protoPut(pr); } });
   const res = $('#pres');
-  const favQuick = () => { const f = favAll().map(c => PROD[c]).slice(0, 8);
+  const favQuick = () => { if(!res) return; const f = favAll().map(c => PROD[c]).slice(0, 8);
     res.innerHTML = f.length ? '<p class="rhint">Избранное</p>' + f.map(p => `<button type="button" data-add="${p.code}"><span>${esc(p.ru)}<br><small>${esc(p.en)}</small></span><small>Время вручную</small></button>`).join('') : ''; };
-  $('#padd').addEventListener('focus', e => { if (e.target.value.trim().length < 2) favQuick(); });
-  $('#padd').addEventListener('input', e => { const q = norm(e.target.value.trim());
+  $('#padd')?.addEventListener('focus', e => { if (e.target.value.trim().length < 2) favQuick(); });
+  $('#padd')?.addEventListener('input', e => { const q = norm(e.target.value.trim());
     if (q.length < 2){ favQuick(); return; }
     const ps = DATA.products.filter(p => norm([p.ru, p.en, p.code, LINE[p.line].name].join(' ')).includes(q)).slice(0, 8);
     res.innerHTML = ps.map(p => `<button type="button" data-add="${p.code}"><span>${esc(p.ru)}<br><small>${esc(p.en)}</small></span><small>Время вручную</small></button>`).join('') +
       `<button type="button" data-add="" ><span>+ Свой шаг: «${esc(e.target.value.trim())}»</span></button>`; });
-  res.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; const pr = cur();
+  res?.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; const pr = cur();
     pr.steps.push(b.dataset.add ? stepFromProduct(PROD[b.dataset.add]) : {id: uid(), code: null, title: $('#padd').value.trim() || 'Свой шаг', min: null, note: ''});
     protoPut(pr); protoRefresh(pr, true); setTimeout(() => $('#psteps').lastElementChild?.scrollIntoView({block: 'center', behavior: 'smooth'}), 50); });
   const hres = $('#hres');
@@ -3117,7 +3259,7 @@ document.addEventListener('click', e => {
   if (b.dataset.act === 'share-p'){ const p = PROD[b.dataset.code]; if(!p || !canShareProduct(p)) return; shareSheet(p.ru, {...productCard(p, 'client'), variants: [['client', 'Клиенту', productCard(p, 'client')], ['pro', 'Специалисту', productCard(p, 'pro')]]}); }
   if (b.dataset.act === 'to-proto'){ if(canUseProtocols()) addToProto(b.dataset.code); }
   if (b.dataset.act === 'fav'){ if(!canUseFavorites()) return; const on = favToggle(b.dataset.code); b.outerHTML = favBtn(b.dataset.code);
-    toast(`<span>${on ? 'Добавлено в избранное — список на главной' : 'Убрано из избранного'}</span><button type="button" class="x" aria-label="Закрыть">✕</button>`, 2500); }
+    toast(`<span>${on ? 'Добавлено в избранное — список в разделе «Линии»' : 'Убрано из избранного'}</span><button type="button" class="x" aria-label="Закрыть">✕</button>`, 2500); }
   if (b.dataset.act === 'proto-new'){ const pr = {id: uid(), name: '', steps: []}; protoPut(pr); location.hash = '#/proto/' + pr.id; }
 });
 document.addEventListener('click', e => { const b = e.target.closest('[data-pa="new"]'); if (b){ const pr = {id: uid(), name: '', steps: []}; protoPut(pr); location.hash = '#/proto/' + pr.id; } });
@@ -3330,7 +3472,7 @@ const contactLines = () => { const c = contactGet(), nm = [c.name, c.surname].fi
 document.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.ck; if (!k) return; const c = contactGet(); c[k] = e.target.value.trim(); lsSet('contact', JSON.stringify(c)); });
 
 /* ══ Резервная копия: всё личное — в один файл и обратно ══ */
-const BK_KEYS = ['protos', 'fav', 'academy', 'academy.name', 'contact', 'theme'];
+const BK_KEYS = ['protos', 'fav', 'academy', 'academy.name', 'contact', 'theme', 'recent.view.v1'];
 async function backupSave(){
   const data = {app: 'mesoestetic-guide', ver: window.__APP_VER, date: new Date().toISOString(), items: {}};
   BK_KEYS.forEach(k => { const v = lsGet(k); if (v != null) data.items[k] = v; });
