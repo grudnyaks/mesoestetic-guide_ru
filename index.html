@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.05.8">
+<meta name="app-version" content="2026.12.05.9">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.05.8';
+  var BUNDLED = '2026.12.05.9';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -965,9 +965,14 @@ input,select,textarea{font-size:16px}
 .compare-entry{margin:16px 0 0;padding:12px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between;gap:16px}
 .compare-entry span{font-size:13px;line-height:1.45;color:var(--mute)}
 .compare-entry .btn{flex:none;text-decoration:none;padding:10px 14px;min-height:44px}
-.compare-dock{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(720px,calc(100% - 24px));border:1px solid var(--ink);background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.2)}
+.compare-dock{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(70px + env(safe-area-inset-bottom,0px));width:min(720px,calc(100% - 24px));border:1px solid var(--ink);background:color-mix(in srgb,var(--paper) 90%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.35);backdrop-filter:blur(18px) saturate(1.35);box-shadow:0 12px 34px rgba(0,0,0,.2);touch-action:none;transition:transform .18s ease,opacity .18s ease}
+.compare-dock.is-dragging{transition:none}
+.compare-dock.is-dismissing{transform:translateX(-50%) translateY(24px);opacity:0}
 .compare-dock[hidden]{display:none}
-.compare-dock a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:10px 14px;color:var(--ink);text-decoration:none}
+.compare-dock a{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:58px;padding:10px 54px 10px 14px;color:var(--ink);text-decoration:none}
+.compare-dock-close{position:absolute;z-index:1;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border:0;background:transparent;color:var(--mute);font-size:19px;line-height:1;cursor:pointer}
+.compare-dock-close:hover{color:var(--ink)}
+.compare-dock-close:focus-visible{outline:2px solid var(--ink);outline-offset:-4px}
 .compare-dock a>span:first-child{min-width:0}
 .compare-dock b,.compare-dock small{display:block}
 .compare-dock b{font-size:14px}
@@ -1028,8 +1033,8 @@ body.compare-docked main{padding-bottom:calc(158px + env(safe-area-inset-bottom,
 .acts [data-compare-toggle].on{background:var(--ink);color:var(--paper)}
 .acts [data-compare-toggle] svg{width:18px;height:18px;vertical-align:-4px;margin-right:5px}
 @media(max-width:600px){.compare-selected{grid-template-columns:1fr;gap:8px}.compare-product{display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:14px}.compare-product-photo{grid-row:1/5;height:110px;margin:0}.compare-product-line,.compare-product h2,.compare-product-en,.compare-product-actions{grid-column:2}.compare-product h2{font-size:17px}.compare-product-remove{top:8px}.compare-product-actions{grid-column:1/-1}.compare-entry{align-items:flex-start;flex-direction:column;gap:10px}.compare-entry .btn{width:100%;text-align:center}.compare-toolbar{align-items:flex-start;flex-direction:column}.compare-toolbar .btn{width:100%}.compare-table.n2{min-width:560px}.compare-table.n3{min-width:720px}.compare-table th,.compare-table td{padding:12px 10px}.compare-table th:first-child{position:static;width:104px;box-shadow:none}.compare-table thead th:first-child{z-index:2}.compare-table tbody th{font-size:11px}.compare-diff-mark{font-size:8px;letter-spacing:.02em}}
-@media(max-width:370px){.compare-dock a{padding:9px 11px}.compare-dock small{max-width:180px}.compare-results li{grid-template-columns:1fr}.compare-results .btn{width:100%}}
-@media(prefers-reduced-motion:reduce){.compare-dock{scroll-behavior:auto}}
+@media(max-width:370px){.compare-dock a{padding:9px 48px 9px 11px}.compare-dock small{max-width:180px}.compare-results li{grid-template-columns:1fr}.compare-results .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){.compare-dock{scroll-behavior:auto;transition:none}}
 
 .compare-similarity{margin:28px 0 0;padding:18px 0 20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
 .compare-similarity-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:16px}
@@ -2249,6 +2254,7 @@ const lsSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localSt
 
 /* ══ Сравнение препаратов: 2–3 SKU, только существующие подтверждённые поля ═════════ */
 const COMPARE_KEY = 'compare.skus.v1';
+const COMPARE_DOCK_DISMISS_KEY = 'compare.dock.dismissed.v1';
 const COMPARE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 3v18M16 3v18M3 8h10M11 16h10"/></svg>';
 let compareQuery = '', compareDiffOnly = false;
 function compareAll(){
@@ -2257,8 +2263,11 @@ function compareAll(){
     return [...new Set((Array.isArray(v) ? v : []).filter(c => typeof c === 'string' && PROD[c]))].slice(0, 3);
   } catch (e) { return []; }
 }
+function compareDockSignature(codes){ return codes.join(','); }
 function compareSave(codes){
+  const before = compareDockSignature(compareAll());
   const clean = [...new Set(codes.filter(c => PROD[c]))].slice(0, 3);
+  if (before !== compareDockSignature(clean)) lsSet(COMPARE_DOCK_DISMISS_KEY, null);
   lsSet(COMPARE_KEY, clean.length ? JSON.stringify(clean) : null);
   updateCompareDock();
   return clean;
@@ -2272,13 +2281,73 @@ function compareEntryHtml(){
   const n = compareAll().length;
   return `<div class="compare-entry"><span>Сопоставьте назначение, применение, компоненты и ограничения двух–трёх препаратов.</span><a class="btn" href="#/compare">Сравнение${n ? ' · ' + n + '/3' : ''}</a></div>`;
 }
+let compareDockSwipeUntil = 0, compareDockDismissTimer = 0;
+function compareDockDismiss(){
+  const box = $('#compareDock'), codes = compareAll();
+  if (!box || !codes.length) return;
+  lsSet(COMPARE_DOCK_DISMISS_KEY, compareDockSignature(codes));
+  clearTimeout(compareDockDismissTimer);
+  document.body.classList.remove('compare-docked');
+  if (box.contains(document.activeElement)) $('#view').focus({preventScroll:true});
+  const finish = () => {
+    box.classList.remove('is-dismissing', 'is-dragging');
+    box.style.transform = ''; box.style.opacity = '';
+    updateCompareDock();
+  };
+  if (RM.matches) finish();
+  else {
+    box.classList.add('is-dismissing');
+    compareDockDismissTimer = setTimeout(finish, 180);
+  }
+}
+function bindCompareDock(box){
+  if (box.dataset.dismissBound === '1') return;
+  box.dataset.dismissBound = '1';
+  box.addEventListener('click', e => {
+    if (Date.now() < compareDockSwipeUntil){ e.preventDefault(); e.stopPropagation(); return; }
+    const close = e.target.closest('[data-compare-dismiss]');
+    if (!close) return;
+    e.preventDefault(); e.stopPropagation(); compareDockDismiss();
+  }, true);
+  let gesture = null;
+  const resetGesture = () => {
+    if (!gesture) return;
+    if (gesture.captured){ try { box.releasePointerCapture(gesture.id); } catch (e) {} }
+    gesture = null; box.classList.remove('is-dragging');
+    box.style.transform = ''; box.style.opacity = '';
+  };
+  box.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse' || e.button !== 0 || e.target.closest('[data-compare-dismiss]')) return;
+    gesture = {id:e.pointerId, x:e.clientX, y:e.clientY, dx:0, dy:0, captured:false};
+  });
+  box.addEventListener('pointermove', e => {
+    if (!gesture || e.pointerId !== gesture.id) return;
+    gesture.dx = e.clientX - gesture.x; gesture.dy = Math.max(0, e.clientY - gesture.y);
+    if (gesture.dy < 2) return;
+    if (!gesture.captured){ try { box.setPointerCapture(e.pointerId); gesture.captured = true; } catch (err) {} }
+    e.preventDefault(); box.classList.add('is-dragging');
+    box.style.transform = `translateX(-50%) translateY(${gesture.dy}px)`;
+    box.style.opacity = String(Math.max(.35, 1 - gesture.dy / 180));
+  });
+  box.addEventListener('pointerup', e => {
+    if (!gesture || e.pointerId !== gesture.id) return;
+    const dismiss = gesture.dy >= 64 && gesture.dy > Math.abs(gesture.dx) * 1.15;
+    resetGesture();
+    if (dismiss){ compareDockSwipeUntil = Date.now() + 400; compareDockDismiss(); }
+  });
+  box.addEventListener('pointercancel', resetGesture);
+}
 function updateCompareDock(){
   const box = $('#compareDock'); if (!box) return;
-  const codes = compareAll(), show = accessRole() !== 'guest' && codes.length > 0 && !location.hash.startsWith('#/compare');
+  bindCompareDock(box);
+  const codes = compareAll(), signature = compareDockSignature(codes);
+  const dismissed = !!signature && lsGet(COMPARE_DOCK_DISMISS_KEY) === signature;
+  const show = accessRole() !== 'guest' && codes.length > 0 && !location.hash.startsWith('#/compare') && !dismissed;
   box.hidden = !show; document.body.classList.toggle('compare-docked', show);
   if (!show){ box.innerHTML = ''; return; }
+  box.classList.remove('is-dismissing', 'is-dragging'); box.style.transform = ''; box.style.opacity = '';
   const names = codes.map(c => PROD[c].ru).join(' · ');
-  box.innerHTML = `<a href="#/compare" aria-label="Открыть сравнение: ${esc(names)}"><span><b>Сравнение · ${codes.length}/3</b><small>${esc(names)}</small></span><span>Открыть →</span></a>`;
+  box.innerHTML = `<a href="#/compare" aria-label="Открыть сравнение: ${esc(names)}"><span><b>Сравнение · ${codes.length}/3</b><small>${esc(names)}</small></span><span>Открыть →</span></a><button type="button" class="compare-dock-close" data-compare-dismiss aria-label="Скрыть панель сравнения" title="Скрыть панель">✕</button>`;
 }
 function compareRefresh(focusSearch){
   if (location.hash.startsWith('#/compare')){
