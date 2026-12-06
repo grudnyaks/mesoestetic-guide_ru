@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.06.1">
+<meta name="app-version" content="2026.12.06.2">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.06.1';
+  var BUNDLED = '2026.12.06.2';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -1502,7 +1502,7 @@ function vProduct(code){
       <h1>${esc(p.ru)}</h1>
       <div class="meta"><span>${esc(p.size)}</span><span>${esc(p.code)}</span><span>${kindRu}</span>
         ${p.hit ? '<span class="b hit">хит продаж</span>':''}${p.disc ? '<span class="b off">выводится из ассортимента</span>':''}${p.kind==='med' ? '<span class="b med">только для врача</span>':''}</div>
-      <div class="acts">${canShareProduct(p) ? `<button type="button" data-act="share-p" data-code="${p.code}">${IC.share}Поделиться</button>` : ''}${!guest ? compareBtn(p.code) : ''}${canUseProtocols() ? `<button type="button" data-act="to-proto" data-code="${p.code}">${IC.plus}В протокол</button>` : ''}${favBtn(p.code)}</div>
+      <div class="acts">${canShareProduct(p) ? `<button type="button" data-act="share-p" data-code="${p.code}">${IC.share}Поделиться</button>` : ''}${!guest ? compareBtn(p.code) : ''}${p.kind !== 'home' && canUseProtocols() ? `<button type="button" data-act="to-proto" data-code="${p.code}">${IC.plus}В протокол</button>` : ''}${favBtn(p.code)}</div>
     </div>`;
   if(guest){
     const first=String(p.desc || '').match(/^.*?[.!?](?=\s|$)/), brief=first ? first[0] : p.desc;
@@ -2438,7 +2438,7 @@ function compareProductHtml(p){
     ${hasPhoto(p.code) ? `<div class="compare-product-photo"><img src="${photoUrl(p.code, true)}" alt="${esc(p.ru)} — упаковка" loading="lazy" onerror="this.parentElement.remove()"></div>` : ''}
     <div class="compare-product-line">${esc(l.name)} · ${esc(KIND_RU[p.kind])}</div><h2>${esc(p.ru)}</h2><p class="compare-product-en">${esc(p.en)} · ${esc(p.code)}</p>
     <button type="button" class="compare-product-remove" data-compare-toggle="${p.code}" aria-label="Убрать ${esc(p.ru)} из сравнения">✕</button>
-    <div class="compare-product-actions"><a class="btn" href="#/p/${p.code}">Карточка</a><button type="button" class="btn" data-act="to-proto" data-code="${p.code}">В протокол</button>${p.kind === 'home' ? `<button type="button" class="btn" data-compare-recommend="${p.code}">В рекомендацию</button>` : ''}</div>
+    <div class="compare-product-actions"><a class="btn" href="#/p/${p.code}">Карточка</a>${p.kind !== 'home' ? `<button type="button" class="btn" data-act="to-proto" data-code="${p.code}">В протокол</button>` : ''}${p.kind === 'home' ? `<button type="button" class="btn" data-compare-recommend="${p.code}">В рекомендацию</button>` : ''}</div>
   </article>`;
 }
 function comparePairValues(ps, kind){
