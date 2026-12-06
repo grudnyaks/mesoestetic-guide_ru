@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.05.11">
+<meta name="app-version" content="2026.12.06.1">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.05.11';
+  var BUNDLED = '2026.12.06.1';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -1468,10 +1468,8 @@ function specialistNoteHtml(kind, id){
   if (!source) return '';
   const key = specialistNoteKey(kind, id);
   return `<section class="specialist-note" data-note-block="${esc(key)}">
-    <div class="specialist-note-head"><b>Комментарий специалиста</b><span data-note-date>${note && editDate(note.updatedAt) ? 'Дата редакции: ' + editDate(note.updatedAt) : 'Дата редакции появится после сохранения'}</span></div>
+    <div class="specialist-note-head"><b>Комментарий специалиста</b></div>
     <textarea data-specialist-note="${esc(kind)}" data-note-id="${esc(id)}" rows="4" maxlength="12000" placeholder="Ваше наблюдение, пояснение для клиента или особенность применения" aria-label="Комментарий специалиста">${esc(note && note.text || '')}</textarea>
-    <p>Авторский комментарий. Не является официальным текстом или рекомендацией mesoestetic.</p>
-    <p class="note-source">Источник официального материала: ${esc(source)}</p>
     <p class="specialist-note-status" data-note-status aria-live="polite">${note && note.text ? 'Сохранено на этом устройстве' : ''}</p>
   </section>`;
 }
@@ -1482,16 +1480,15 @@ document.addEventListener('input', e => {
   if (t.value.trim()) all[key] = {text: t.value, updatedAt: now, source};
   else delete all[key];
   lsSet(SPECIALIST_NOTES_KEY, JSON.stringify(all));
-  const block = t.closest('[data-note-block]');
-  block.querySelector('[data-note-date]').textContent = t.value.trim() ? 'Дата редакции: ' + editDate(now) : 'Дата редакции появится после сохранения';
-  block.querySelector('[data-note-status]').textContent = t.value.trim() ? 'Сохранено на этом устройстве' : 'Комментарий удалён';
+  const block = t.closest('[data-note-block]'), status = block && block.querySelector('[data-note-status]');
+  if (status) status.textContent = t.value.trim() ? 'Сохранено на этом устройстве' : 'Комментарий удалён';
 });
 function officialMaterialHtml(source, content){
   return `<div class="official-material"><div class="official-mark"><b>Официальный материал mesoestetic</b><p>Показан без авторских правок. Комментарий специалиста вынесен в отдельный блок.</p><small>Источник: ${esc(source)}</small></div>${content}</div>`;
 }
 function specialistNoteExportSection(kind, id){
   const n = specialistNoteGet(kind, id); if (!n || !String(n.text || '').trim()) return null;
-  return {h: 'Комментарий специалиста · не официальный текст бренда', text: String(n.text).trim() + `\n\nДата редакции: ${editDate(n.updatedAt)}\nИсточник официального материала: ${n.source || specialistSource(kind, id)}`};
+  return {h: 'Комментарий специалиста', text: String(n.text).trim()};
 }
 
 function vProduct(code){
@@ -1531,7 +1528,7 @@ function vProduct(code){
   return `<div class="wrap glassy" style="${cvar(l)}">${aura(l, true)}
     ${l.accent ? `<div class="dark">${head}</div>` : head}
     ${['T-PAGE0009','T-PAGE0010','T-PAGE0011','T-PAGE0012','T-PAGE0013','T-PAGE0016','T-PAGE0017','T-PAGE0018','T-PAGE0019'].includes(p.code) ? `<a class="tool" href="#/diag"><span class="ic">Ae</span><span><b>Подбор формулы бустеров</b><span>Диагностика клиента за 3 минуты: протокол на 5 сессий и домашний уход</span></span></a>` : ''}
-    ${officialMaterialHtml(specialistSource('product', p.code), officialContent)}
+    ${officialContent}
     ${specialistNoteHtml('product', p.code)}
   </div>`;
 }
@@ -3333,7 +3330,7 @@ const mixHex = (a, b, t) => { const h = x => [1, 3, 5].map(i => parseInt(x.slice
   return '#' + A.map((v, i) => Math.round(v * (1 - t) + Bc[i] * t).toString(16).padStart(2, '0')).join(''); };
 const loadImg = src => new Promise(res => { if (!src) return res(null); const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = src; setTimeout(() => res(null), 6000); });
 async function renderCard(o, plate){
-  const adapted = adaptationAttribution(o); if (adapted) o = {...o, foot: [o.foot, adapted].filter(Boolean).join('\n')};
+  const adapted = o.noAttribution ? '' : adaptationAttribution(o); if (adapted) o = {...o, foot: [o.foot, adapted].filter(Boolean).join('\n')};
   const B = await brandReady(), PH = await loadImg(o.photo);
   const W = 1080, P = 84, CW = W - 2 * P;
   const c = document.createElement('canvas'); c.width = W; c.height = 10; const ctx = c.getContext('2d'); let Q = 1;
@@ -3474,7 +3471,7 @@ function cardText(o){
     if (b.length){ L.push(''); if (h) L.push(h + ':'); L.push(...b); } });
   const ct = contactLines().map(ov).filter(Boolean); if (ct.length){ L.push(''); L.push(...ct); }
   if (o.foot){ const f = ov(o.foot); if (f){ L.push(''); L.push(f); } }
-  const adapted = adaptationAttribution(o); if (adapted){ L.push(''); L.push(adapted); }
+  const adapted = o.noAttribution ? '' : adaptationAttribution(o); if (adapted){ L.push(''); L.push(adapted); }
   return L.join('\n').replace(/[ \t]{2,}/g, ' ');
 }
 async function shareText(text, title){
@@ -3508,7 +3505,8 @@ function shareSheet(title, card){
     box.querySelectorAll('[data-aud]').forEach(b => b.addEventListener('click', () => { vk = b.dataset.aud; box.querySelectorAll('[data-aud]').forEach(x => x.classList.toggle('on', x === b)); showMain(); preview(); }));
     box.querySelector('.sv-edit').addEventListener('click', async () => {
       await get(true); const s = S();
-      showPane(`<p class="sv-h">Измените нужные строки — они обновятся на картинке, в PDF и в сообщении. Очистите поле, чтобы убрать строку.<br><b>После правки в экспорт автоматически добавятся «Адаптировано специалистом», дата и источник.</b></p>
+      const attributionHelp = cur().noAttribution ? '' : '<br><b>После правки в экспорт автоматически добавятся «Адаптировано специалистом», дата и источник.</b>';
+      showPane(`<p class="sv-h">Измените нужные строки — они обновятся на картинке, в PDF и в сообщении. Очистите поле, чтобы убрать строку.${attributionHelp}</p>
         ${s.log.map((t, i) => `<textarea class="sv-f" data-i="${i}" rows="1" aria-label="Строка ${i + 1}">${esc(s.ovr.has(t) ? s.ovr.get(t) : t)}</textarea>`).join('')}
         <div class="sv-btns"><button type="button" class="btn" data-sv="reset">Как было</button><button type="button" class="btn pri" data-sv="done">Готово</button></div>`);
     });
@@ -3526,7 +3524,7 @@ function shareSheet(title, card){
           pane.querySelectorAll('.sv-f').forEach(ta => { const o = s.log[+ta.dataset.i], v = ta.value.replace(/\s+$/, ''); if (v !== o) s.ovr.set(o, v); else s.ovr.delete(o); });
           if (s.ovr.size && !s.editedAt) s.editedAt = Date.now(); if (!s.ovr.size) delete s.editedAt;
         }
-        dropCache(); showMain(); preview(); busy.textContent = a === 'done' && s.ovr.size ? 'Изменения применены · добавлена пометка об адаптации' : ''; return; }
+        dropCache(); showMain(); preview(); busy.textContent = a === 'done' && s.ovr.size ? (cur().noAttribution ? 'Изменения применены' : 'Изменения применены · добавлена пометка об адаптации') : ''; return; }
       const text = pane.querySelector('.sv-text').value;
       if (a === 'copy'){ busy.textContent = (await copyText(text)) ? 'Текст скопирован — вставьте его в сообщение' : 'Не получилось скопировать'; return; }
       if (a === 'send'){ try { const r = await shareText(text, card.title); busy.textContent = r === 'copied' ? 'Текст скопирован — вставьте его в сообщение' : r === 'fail' ? 'Не получилось отправить' : ''; } catch (err) { busy.textContent = err.message || 'Не получилось отправить'; } }
@@ -3546,19 +3544,19 @@ const KIND_RU = {home:'домашний уход', prof:'профессиона�
 function productCard(p, aud){
   const l = LINE[p.line], photo = hasPhoto(p.code) ? photoUrl(p.code) : null;
   const source = specialistSource('product', p.code);
-  const base = {color: l.color, sym: l.sym, num: byLine(l.id).length, photo, kicker: l.name, en: p.en, title: p.ru, file: p.en + (aud === 'pro' ? ' для специалиста' : ''), source};
-  if (aud === 'pro') return {...base, kicker2: 'Официальный материал · ' + l.ru + ' · ' + KIND_RU[p.kind], meta: [p.size, p.code].filter(Boolean).join(' · '),
+  const base = {color: l.color, sym: l.sym, num: byLine(l.id).length, photo, kicker: l.name, en: p.en, title: p.ru, file: p.en + (aud === 'pro' ? ' для специалиста' : ''), source, noAttribution: true};
+  if (aud === 'pro') return {...base, kicker2: l.ru + ' · ' + KIND_RU[p.kind], meta: [p.size, p.code].filter(Boolean).join(' · '),
     sections: [{h: 'Кратко', text: p.desc.replace(/"([^"]*)"/g, '«$1»')}, p.how ? {h: 'Как работает формула', text: p.how} : null,
       {h: 'Основные эффекты', list: p.eff}, {h: 'Главные компоненты', text: p.act.filter(a => GL[a]).map(a => GL[a].ru).join(' · ')},
       {h: 'Кому подходит', text: p.who || (p.ideal + (p.skin.length ? '\n' + p.skin.join(' · ') : ''))},
       p.say ? {h: 'Как сказать клиенту', text: '«' + p.say + '»'} : null, specialistNoteExportSection('product', p.code)],
-    foot: `Официальный материал mesoestetic® · комментарий специалиста не является текстом бренда\nИсточник: ${source}`};
+    foot: ''};
   // клиенту: без науки — что даст коже, простое объяснение, как пользоваться дома
   const home = p.kind === 'home';
-  return {...base, kicker2: home ? 'Официальный материал · ваш домашний уход' : 'Официальный материал · в вашей процедуре', meta: home ? p.size : '',
+  return {...base, kicker2: home ? 'ваш домашний уход' : 'в вашей процедуре', meta: home ? p.size : '',
     sections: [p.say ? {h: 'Коротко', text: p.say} : {h: 'Коротко', text: firstSentence(p.desc)}, {h: 'Что даст коже', list: p.eff},
       home && p.usage ? {h: 'Как применять', text: (p.usage.match(/[^.!]+[.!]?/g) || []).slice(0, 2).join(' ').trim()} : null],
-    foot: `${home ? 'Официальные сведения mesoestetic® · подобрано специалистом' : 'Официальные сведения mesoestetic® · профессиональный уход'}\nИсточник: ${source}`};
+    foot: ''};
 }
 
 /* ══ Протоколы: шаги, экспозиция, итоговое время ═════════════════════════════════ */
