@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="2026.12.07.2">
+<meta name="app-version" content="2026.12.15.1">
 <script>
 /* ── обновление по воздуху: если в памяти лежит более свежая версия справочника, запускаем её вместо встроенной */
 (function(){
-  var BUNDLED = '2026.12.07.2';
+  var BUNDLED = '2026.12.15.1';
   function cmp(a, b){ a = String(a).split('.'); b = String(b).split('.');
     for (var i = 0; i < Math.max(a.length, b.length); i++){ var d = (+a[i] || 0) - (+b[i] || 0); if (d) return d; } return 0; }
   window.__verCmp = cmp;
@@ -1767,7 +1767,7 @@ async function exportSpecification(button){
   if (button){ button.disabled = true; button.setAttribute('aria-busy', 'true'); }
   try {
     const blob = buildSpecificationXlsx();
-    await shareBlob(blob, fileSafe('mesoestetic полная спецификация ' + (window.__APP_VER || '')) + '.xlsx', 'Полная спецификация mesoestetic');
+    await shareBlob(blob, fileSafe('mesoestetic полная спецификация ' + (window.__APP_VER || '')) + '.xlsx');
   } catch (e) {
     toast(`<span>Не получилось подготовить Excel: ${esc(e.message || e)}</span><button type="button" class="x" aria-label="Закрыть">✕</button>`, 4500);
   } finally {
@@ -3430,16 +3430,19 @@ function pdfFromCanvases(cs){
 const canvasBlob = c => new Promise(r => c.toBlob(r, 'image/png'));
 const blobB64 = b => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(String(fr.result).split(',')[1]); fr.readAsDataURL(b); });
 const fileSafe = s => String(s).replace(/[®™]/g, '').replace(/[^\wа-яё\- ]+/gi, ' ').trim().replace(/\s+/g, '_').slice(0, 60) || 'mesoestetic';
-/* отправка файла: в APK — системное меню «Поделиться», в браузере — Web Share или скачивание */
-async function shareBlob(blob, name, title){
+/* отправка файла: только файл, без title/text — иначе часть Android-мессенджеров создаёт отдельное сообщение */
+async function shareBlob(blob, name){
+  if (!blob || !blob.size) throw new Error('Не получилось подготовить файл. Попробуйте ещё раз.');
   const FS = PLUG('Filesystem'), SH = PLUG('Share');
   if (IS_APP && FS && SH){
     const w = await FS.writeFile({path: name, data: await blobB64(blob), directory: 'CACHE'});
-    await SH.share({title, dialogTitle: 'Поделиться', files: [w.uri]});
+    await SH.share({dialogTitle: 'Поделиться', files: [w.uri]});
     return;
   }
-  const file = new File([blob], name, {type: blob.type});
-  if (navigator.canShare && navigator.canShare({files: [file]})){ try { await navigator.share({files: [file], title}); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const file = new File([blob], name, {type: blob.type}), data = {files: [file]};
+  if (typeof navigator.share === 'function' && typeof navigator.canShare === 'function' && navigator.canShare(data)){
+    try { await navigator.share(data); return; } catch (e) { if (e.name === 'AbortError') return; }
+  }
   if (IS_APP) throw new Error('Обновите приложение: в этой версии APK нет модуля «Поделиться».');
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
@@ -3479,22 +3482,31 @@ async function shareText(text, title){
   if (navigator.share){ try { await navigator.share({title, text}); return 'sent'; } catch (e) { if (e.name === 'AbortError') return 'sent'; } }
   return (await copyText(text)) ? 'copied' : 'fail';
 }
+function withoutSpecialistNote(o){
+  return {...o, sections: (o.sections || []).filter(sec => !sec || String(sec.h || '').trim() !== 'Комментарий специалиста')};
+}
 function shareSheet(title, card){
-  const F = [...(card.formats || ['plate', 'png', 'pdf']), ...(card.noText ? [] : ['text'])], own = !!card.render;
-  const OPT = {plate: `<button type="button" data-f="plate">${IC.plate}<span>Картинка с фирменной плашкой<small>PNG · логотип и слоган внизу</small></span></button>`,
-    png: `<button type="button" data-f="png">${IC.img}<span>Картинка<small>PNG${own ? ' · для мессенджеров' : ' · только карточка'}</small></span></button>`,
-    pdf: `<button type="button" data-f="pdf">${IC.pdf}<span>PDF<small>${own ? 'формат А4, для печати и почты' : 'с фирменной плашкой, для печати и почты'}</small></span></button>`,
-    text: `<button type="button" data-f="text">${IC.txt}<span>Текстом<small>сообщение, которое можно изменить перед отправкой</small></span></button>`};
+  const F = [...(card.formats || ['plate', 'png', 'pdf'])], own = !!card.render;
+  const OPT = {plate: `<button type="button" data-f="plate">${IC.plate}<span>Картинка с фирменной плашкой<small>PNG · с комментарием специалиста, если он добавлен</small></span></button>`,
+    png: `<button type="button" data-f="png">${IC.img}<span>Картинка<small>PNG · без плашки и комментария специалиста</small></span></button>`,
+    pdf: `<button type="button" data-f="pdf">${IC.pdf}<span>PDF<small>${own ? 'формат А4, для печати и почты' : 'А4 · плашка и текст, без комментария специалиста'}</small></span></button>`};
   const V = card.variants; let vk = V ? V[0][0] : '';
-  openSheet(`<h3>Поделиться</h3><p class="sub">${esc(title)}</p>${V ? `<div class="seg aud" role="tablist">${V.map(([k, t], i) => `<button type="button" role="tab" data-aud="${k}" class="${i ? '' : 'on'}">${t}</button>`).join('')}</div>` : ''}<div class="sv-main"><img class="prev" alt="Предпросмотр"><button type="button" class="sv-edit">${IC.edit}<span>Изменить текст<small>правки попадут в картинку, PDF и сообщение</small></span></button><div class="opts">${F.map(f => OPT[f]).join('')}</div></div><div class="sv-pane" hidden></div><div class="busy" aria-live="polite"></div>`, async (box) => {
+  openSheet(`<h3>Поделиться</h3><p class="sub">${esc(title)}</p>${V ? `<div class="seg aud" role="tablist">${V.map(([k, t], i) => `<button type="button" role="tab" data-aud="${k}" class="${i ? '' : 'on'}">${t}</button>`).join('')}</div>` : ''}<div class="sv-main"><img class="prev" alt="Предпросмотр"><button type="button" class="sv-edit">${IC.edit}<span>Изменить текст<small>правки попадут в картинки и PDF</small></span></button><div class="opts">${F.map(f => OPT[f]).join('')}</div></div><div class="sv-pane" hidden></div><div class="busy" aria-live="polite"></div>`, async (box) => {
     const busy = box.querySelector('.busy'), main = box.querySelector('.sv-main'), pane = box.querySelector('.sv-pane'), cache = {}, st = {};
     let queue = Promise.resolve();
     const S = () => st[vk] || (st[vk] = {ovr: new Map(), log: [], seen: new Set()});
     const cur = () => V ? V.find(v => v[0] === vk)[2] : card;
     // рендеры по очереди: правки (TXT) действуют только на свою картинку
     const withTxt = fn => (queue = queue.then(async () => { TXT = S(); try { return await fn(); } finally { TXT = null; } }));
-    const get = plate => { const key = vk + (own || plate); return cache[key] || (cache[key] = withTxt(() => own ? card.render() : renderCard(cur(), plate))); };
-    const preview = () => get(true).then(c => { box.querySelector('.prev').src = c.toDataURL('image/jpeg', .9); });
+    const get = (format = 'plate') => {
+      const key = vk + ':' + (own ? 'own' : format);
+      return cache[key] || (cache[key] = withTxt(() => {
+        if (own) return card.render();
+        const source = format === 'png' || format === 'pdf' ? withoutSpecialistNote(cur()) : cur();
+        return renderCard(source, format !== 'png');
+      }));
+    };
+    const preview = () => get('plate').then(c => { box.querySelector('.prev').src = c.toDataURL('image/jpeg', .9); });
     const showMain = () => { pane.hidden = true; pane.innerHTML = ''; main.hidden = false; };
     const showPane = html => { pane.innerHTML = html; main.hidden = true; pane.hidden = false; busy.textContent = '';
       pane.querySelectorAll('textarea').forEach(t => { const fit = () => { t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; }; t.addEventListener('input', fit); requestAnimationFrame(fit); });
@@ -3503,37 +3515,27 @@ function shareSheet(title, card){
     preview();
     box.querySelectorAll('[data-aud]').forEach(b => b.addEventListener('click', () => { vk = b.dataset.aud; box.querySelectorAll('[data-aud]').forEach(x => x.classList.toggle('on', x === b)); showMain(); preview(); }));
     box.querySelector('.sv-edit').addEventListener('click', async () => {
-      await get(true); const s = S();
+      await get('plate'); const s = S();
       const attributionHelp = cur().noAttribution ? '' : '<br><b>После правки в экспорт автоматически добавятся «Адаптировано специалистом», дата и источник.</b>';
-      showPane(`<p class="sv-h">Измените нужные строки — они обновятся на картинке, в PDF и в сообщении. Очистите поле, чтобы убрать строку.${attributionHelp}</p>
+      showPane(`<p class="sv-h">Измените нужные строки — они обновятся в картинках и PDF. Очистите поле, чтобы убрать строку.${attributionHelp}</p>
         ${s.log.map((t, i) => `<textarea class="sv-f" data-i="${i}" rows="1" aria-label="Строка ${i + 1}">${esc(s.ovr.has(t) ? s.ovr.get(t) : t)}</textarea>`).join('')}
         <div class="sv-btns"><button type="button" class="btn" data-sv="reset">Как было</button><button type="button" class="btn pri" data-sv="done">Готово</button></div>`);
     });
-    box.querySelector('[data-f="text"]')?.addEventListener('click', async () => {
-      await get(true); const s = S(); let t;
-      await withTxt(() => { t = own ? s.log.map(x => (s.ovr.has(x) ? s.ovr.get(x) : x).trim()).filter(Boolean).join('\n\n') : cardText(cur()); });
-      showPane(`<p class="sv-h">Текст сообщения — его можно изменить перед отправкой.</p><textarea class="sv-text" aria-label="Текст сообщения">${esc(t)}</textarea>
-        <div class="sv-btns"><button type="button" class="btn" data-sv="back">Назад</button><button type="button" class="btn" data-sv="copy">Скопировать</button><button type="button" class="btn pri" data-sv="send">Отправить</button></div>`);
-    });
     pane.addEventListener('click', async e => { const b = e.target.closest('[data-sv]'); if (!b) return; const a = b.dataset.sv, s = S();
-      if (a === 'back') return showMain();
       if (a === 'reset' || a === 'done'){
         if (a === 'reset'){ s.ovr.clear(); delete s.editedAt; }
         else {
           pane.querySelectorAll('.sv-f').forEach(ta => { const o = s.log[+ta.dataset.i], v = ta.value.replace(/\s+$/, ''); if (v !== o) s.ovr.set(o, v); else s.ovr.delete(o); });
           if (s.ovr.size && !s.editedAt) s.editedAt = Date.now(); if (!s.ovr.size) delete s.editedAt;
         }
-        dropCache(); showMain(); preview(); busy.textContent = a === 'done' && s.ovr.size ? (cur().noAttribution ? 'Изменения применены' : 'Изменения применены · добавлена пометка об адаптации') : ''; return; }
-      const text = pane.querySelector('.sv-text').value;
-      if (a === 'copy'){ busy.textContent = (await copyText(text)) ? 'Текст скопирован — вставьте его в сообщение' : 'Не получилось скопировать'; return; }
-      if (a === 'send'){ try { const r = await shareText(text, card.title); busy.textContent = r === 'copied' ? 'Текст скопирован — вставьте его в сообщение' : r === 'fail' ? 'Не получилось отправить' : ''; } catch (err) { busy.textContent = err.message || 'Не получилось отправить'; } }
+        dropCache(); showMain(); preview(); busy.textContent = a === 'done' && s.ovr.size ? (cur().noAttribution ? 'Изменения применены' : 'Изменения применены · добавлена пометка об адаптации') : ''; }
     });
-    box.querySelectorAll('[data-f]:not([data-f="text"])').forEach(b => b.addEventListener('click', async () => {
+    box.querySelectorAll('[data-f]').forEach(b => b.addEventListener('click', async () => {
       const f = b.dataset.f; busy.textContent = 'Готовлю файл…';
       try {
-        const c = await get(f !== 'png'), base = fileSafe(cur().file || cur().title);
+        const c = await get(f), base = fileSafe(cur().file || cur().title);
         const blob = f === 'pdf' ? (card.pages ? pdfFromCanvases(card.pages) : pdfFromCanvas(c)) : await canvasBlob(c);
-        await shareBlob(blob, base + (f === 'pdf' ? '.pdf' : '.png'), card.title);
+        await shareBlob(blob, base + (f === 'pdf' ? '.pdf' : '.png'));
         busy.textContent = '';
       } catch (e) { busy.textContent = e.message || 'Не получилось поделиться'; }
     }));
@@ -3974,7 +3976,7 @@ async function backupSave(){
   const data = {app: 'mesoestetic-guide', ver: window.__APP_VER, date: new Date().toISOString(), items: {}};
   BK_KEYS.forEach(k => { const v = lsGet(k); if (v != null) data.items[k] = v; });
   const d = new Date(), name = `mesoestetic-копия-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
-  await shareBlob(new Blob([JSON.stringify(data, null, 1)], {type: 'application/json'}), name, 'Резервная копия справочника');
+  await shareBlob(new Blob([JSON.stringify(data, null, 1)], {type: 'application/json'}), name);
 }
 function backupMerge(items){
   const J = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } };
